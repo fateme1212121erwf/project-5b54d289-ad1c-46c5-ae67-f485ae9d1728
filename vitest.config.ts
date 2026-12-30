@@ -4,6 +4,8 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
+  // node_modules may be a link outside the project; the font stylesheets load from it.
+  server: { fs: { strict: false } },
   test: {
     environment: "jsdom",
     globals: true,
