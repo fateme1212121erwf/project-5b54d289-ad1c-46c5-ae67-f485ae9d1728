@@ -1,3 +1,4 @@
+import { picture, type Picture } from "./images";
 import type { Text } from "./types";
 
 export type BridalService = { id: string; name: Text; description: Text };
@@ -58,44 +59,58 @@ export type BridalPackage = {
   name: Text;
   summary: Text;
   includes: Text[];
+  picture: Picture;
   /** Demo price in toman. */
   price: number;
 };
 
 export const bridalPackages: BridalPackage[] = [
   {
-    id: "mahtab",
-    name: { fa: "مهتاب", en: "Mahtab" },
-    summary: { fa: "برای نامزدی و مراسم عقد", en: "For engagements and civil ceremonies" },
+    id: "signature",
+    name: { fa: "امضا", en: "Bridal Signature" },
+    summary: {
+      fa: "هر آنچه روز عروسی لازم دارد، بی‌پیرایه و دقیق.",
+      en: "Everything the wedding day needs, pared back and precise.",
+    },
     includes: [
-      { fa: "میکاپ نامزدی یا عقد", en: "Engagement or ceremony makeup" },
-      { fa: "حالت‌دهی مو", en: "Hairstyling" },
-      { fa: "گفت‌وگوی انتخاب سبک", en: "Style conversation" },
+      { fa: "میکاپ عروس", en: "Bridal makeup" },
+      { fa: "شینیون یا حالت‌دهی مو", en: "Updo or hairstyling" },
+      { fa: "گفتگوی انتخاب سبک", en: "Style consultation" },
     ],
-    price: 18_000_000,
+    picture: picture("pkg-signature", "4:5", "عروس با لباس ساده یقه‌بلند و دسته‌گل کرم", "Bride in a plain high-necked gown with a cream bouquet"),
+    price: 28_000_000,
   },
   {
-    id: "elena",
-    name: { fa: "النا", en: "Elena" },
-    summary: { fa: "آماده‌سازی کامل روز عروسی", en: "Complete wedding-day preparation" },
+    id: "elegance",
+    name: { fa: "ظرافت", en: "Bridal Elegance" },
+    summary: {
+      fa: "آماده‌سازی کامل، از پوست تا آخرین سنجاق.",
+      en: "Complete preparation, from skin to the final pin.",
+    },
     includes: [
       { fa: "میکاپ و شینیون عروس", en: "Bridal makeup and hairstyling" },
       { fa: "یک جلسه تست کامل", en: "One full trial session" },
       { fa: "آماده‌سازی پوست پیش از مراسم", en: "Skin preparation before the day" },
       { fa: "مانیکور عروس", en: "Bridal manicure" },
     ],
+    picture: picture("pkg-elegance", "4:5", "عروس نشسته با لباس ساتن دکمه‌دار و تور بلند", "Seated bride in a buttoned satin gown and long veil"),
     price: 46_000_000,
   },
   {
-    id: "golestan",
-    name: { fa: "گلستان", en: "Golestan" },
-    summary: { fa: "از نامزدی تا روز عروسی", en: "From engagement to wedding day" },
+    id: "privilege",
+    name: { fa: "ممتاز", en: "Bridal Privilege" },
+    summary: {
+      fa: "همراهی از نامزدی تا روز عروسی.",
+      en: "Beside you from the engagement to the wedding day.",
+    },
     includes: [
       { fa: "میکاپ و موی نامزدی", en: "Engagement hair and makeup" },
       { fa: "میکاپ و شینیون عروس", en: "Bridal makeup and hairstyling" },
       { fa: "دو جلسه تست", en: "Two trial sessions" },
       { fa: "برنامه مراقبت پوست و مو", en: "Skin and hair care plan" },
+      { fa: "مانیکور عروس", en: "Bridal manicure" },
     ],
+    picture: picture("pkg-privilege", "4:5", "عروس با دنباله بلند روی پله‌های سنگی", "Bride with a sweeping train on stone stairs"),
     price: 72_000_000,
   },
 ];

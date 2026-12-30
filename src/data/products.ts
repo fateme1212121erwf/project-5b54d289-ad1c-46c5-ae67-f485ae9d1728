@@ -1,18 +1,12 @@
+import { picture, type Picture } from "./images";
 import type { Category, Text } from "./types";
-import hairOil from "@/assets/img/prd-hair-oil.jpg";
-import hairMask from "@/assets/img/prd-hair-mask.jpg";
-import serum from "@/assets/img/prd-serum.jpg";
-import cream from "@/assets/img/prd-cream.jpg";
-import lipstick from "@/assets/img/prd-lipstick.jpg";
-import highlighter from "@/assets/img/prd-highlighter.jpg";
-import polish from "@/assets/img/prd-polish.jpg";
-import cuticle from "@/assets/img/prd-cuticle.jpg";
 
 export const productCategories: Category[] = [
   { id: "hair", name: { fa: "مراقبت مو", en: "Haircare" } },
   { id: "skin", name: { fa: "مراقبت پوست", en: "Skincare" } },
   { id: "makeup", name: { fa: "آرایشی", en: "Makeup" } },
   { id: "nails", name: { fa: "مراقبت ناخن", en: "Nail care" } },
+  { id: "accessories", name: { fa: "اکسسوری زیبایی", en: "Beauty accessories" } },
 ];
 
 export type Product = {
@@ -20,7 +14,7 @@ export type Product = {
   category: string;
   name: Text;
   description: Text;
-  image: string;
+  picture: Picture;
   /** Demo price in toman. */
   price: number;
 };
@@ -29,12 +23,12 @@ export const products: Product[] = [
   {
     id: "satin-lipstick",
     category: "makeup",
-    name: { fa: "رژ لب ساتن زرشکی", en: "Satin lipstick, burgundy" },
+    name: { fa: "رژ لب ساتن بژ", en: "Satin lipstick, beige" },
     description: {
-      fa: "رنگی عمیق با پایانی نرم؛ امضای آرایش‌های شب.",
-      en: "A deep shade with a soft finish, made for evening looks.",
+      fa: "بژ گرم با پایانی نرم؛ برای روز و شب.",
+      en: "A warm beige with a soft finish, for day and evening.",
     },
-    image: lipstick,
+    picture: picture("prd-lipstick", "4:5", "رژ لب باز با بدنه عاجی", "Open lipstick in an ivory case"),
     price: 980_000,
   },
   {
@@ -45,7 +39,7 @@ export const products: Product[] = [
       fa: "چند قطره برای درخشش ساقه و نوک مو.",
       en: "A few drops for shine through lengths and ends.",
     },
-    image: hairOil,
+    picture: picture("prd-hair-oil", "4:5", "شیشه قطره‌چکانی روغن مو", "Dropper bottle of hair oil"),
     price: 1_250_000,
   },
   {
@@ -56,18 +50,18 @@ export const products: Product[] = [
       fa: "بافت سبک و آب‌رسان برای زیر میکاپ.",
       en: "A light, hydrating texture to wear under makeup.",
     },
-    image: serum,
+    picture: picture("prd-serum", "4:5", "شیشه باریک سرم", "Slim serum bottle"),
     price: 1_680_000,
   },
   {
-    id: "burgundy-polish",
+    id: "mocha-polish",
     category: "nails",
-    name: { fa: "لاک زرشکی النا", en: "Elena burgundy polish" },
+    name: { fa: "لاک موکای النا", en: "Elena mocha polish" },
     description: {
-      fa: "زرشکی تیره و براق در دو لایه.",
-      en: "Dark, glossy burgundy in two coats.",
+      fa: "بژ موکای براق در دو لایه.",
+      en: "Glossy mocha beige in two coats.",
     },
-    image: polish,
+    picture: picture("prd-polish", "4:5", "شیشه لاک بژ موکا", "Bottle of mocha-beige polish"),
     price: 420_000,
   },
   {
@@ -78,7 +72,7 @@ export const products: Product[] = [
       fa: "ماسک غلیظ هفتگی برای موهای خشک.",
       en: "A rich weekly mask for dry hair.",
     },
-    image: hairMask,
+    picture: picture("prd-hair-mask", "4:5", "ظرف ماسک مو کنار شانه چوبی", "Jar of hair mask with a wooden comb"),
     price: 1_120_000,
   },
   {
@@ -89,7 +83,7 @@ export const products: Product[] = [
       fa: "درخششی ریز و گرم برای گونه‌ها و پلک.",
       en: "Fine, warm light for cheekbones and lids.",
     },
-    image: highlighter,
+    picture: picture("prd-highlighter", "4:5", "هایلایتر باز کنار قلم‌مو", "Open highlighter compact with a brush"),
     price: 1_390_000,
   },
   {
@@ -100,7 +94,7 @@ export const products: Product[] = [
       fa: "کرمی نرم برای پایان روزهای طولانی.",
       en: "A soft cream for the end of long days.",
     },
-    image: cream,
+    picture: picture("prd-cream", "4:5", "ظرف باز کرم شب", "Open jar of night cream"),
     price: 1_540_000,
   },
   {
@@ -111,7 +105,29 @@ export const products: Product[] = [
       fa: "مراقبت روزانه برای دور ناخن.",
       en: "Daily care for the skin around your nails.",
     },
-    image: cuticle,
+    picture: picture("prd-cuticle", "4:5", "شیشه روغن کوتیکول کنار شکوفه خشک", "Cuticle oil beside a dried blossom"),
     price: 560_000,
+  },
+  {
+    id: "brush-set",
+    category: "accessories",
+    name: { fa: "ست قلم‌موی آتلیه", en: "Atelier brush set" },
+    description: {
+      fa: "پنج قلم‌موی نرم با دسته چوبی روشن.",
+      en: "Five soft brushes with pale wooden handles.",
+    },
+    picture: picture("prd-brushes", "4:5", "پنج قلم‌مو در ظرف سرامیکی", "Five brushes in a ceramic cup"),
+    price: 2_150_000,
+  },
+  {
+    id: "pearl-comb",
+    category: "accessories",
+    name: { fa: "شانه مروارید", en: "Pearl hair comb" },
+    description: {
+      fa: "شانه‌ای ظریف برای شینیون عروس و نامزدی.",
+      en: "A fine comb for bridal and engagement updos.",
+    },
+    picture: picture("prd-pearl-comb", "4:5", "شانه مروارید روی ابریشم", "Pearl comb on silk"),
+    price: 1_850_000,
   },
 ];

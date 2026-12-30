@@ -1,68 +1,89 @@
 import type { Text } from "./types";
-import heroPointer from "@/assets/elena-hero-portrait.jpg.asset.json";
 
-import bridalMain from "@/assets/img/bridal-main.jpg";
-import engagement from "@/assets/img/engagement.jpg";
-import salon from "@/assets/img/salon.jpg";
-import ritual from "@/assets/img/ritual.jpg";
-import storyVeil from "@/assets/img/story-veil.jpg";
-import storyEye from "@/assets/img/story-eye.jpg";
-import storyUpdo from "@/assets/img/story-updo.jpg";
-import storyVanity from "@/assets/img/story-vanity.jpg";
-import storyLips from "@/assets/img/story-lips.jpg";
-import storyHands from "@/assets/img/story-hands.jpg";
-
-/** `width`/`height` are the file's own pixels, so the browser can reserve space. */
+/** `width`/`height` give the file's proportions, so the browser can reserve space. */
 export type Picture = { src: string; width: number; height: number; alt: Text };
 
-/** The client's own approved portrait. Replace the file, not the composition. */
-export const heroPortrait: Picture = {
-  src: heroPointer.url,
-  width: 736,
-  height: 1104,
-  alt: {
-    fa: "پرتره زنی با میکاپ گلم، موهای بسته، گردن‌بند درخشان و لباس زرشکی",
-    en: "Portrait of a woman in glamour makeup, sleek ponytail, crystal necklace and a burgundy gown",
-  },
-};
+const files = import.meta.glob<string>("../assets/img/*.webp", { eager: true, import: "default" });
+
+const shapes = {
+  "2:3": [1000, 1500],
+  "3:4": [990, 1320],
+  "4:5": [1000, 1250],
+  "1:1": [1000, 1000],
+  "3:2": [1400, 933],
+  "16:9": [1792, 1008],
+} as const;
+
+/** A generated picture from src/assets/img. A misspelled name fails at once. */
+export function picture(name: string, shape: keyof typeof shapes, fa: string, en: string): Picture {
+  const src = files[`../assets/img/${name}.webp`];
+  if (!src) throw new Error(`No picture named ${name}`);
+  const [width, height] = shapes[shape];
+  return { src, width, height, alt: { fa, en } };
+}
 
 export const pictures = {
-  bridalMain: {
-    src: bridalMain,
-    width: 1104,
-    height: 1472,
-    alt: {
-      fa: "عروس از نیم‌رخ پشت، با شینیون کوتاه و تور بلند",
-      en: "Bride seen from behind in soft profile, with a low chignon and long veil",
-    },
-  },
-  engagement: {
-    src: engagement,
-    width: 1152,
-    height: 1440,
-    alt: {
-      fa: "زنی با آرایش ملایم نامزدی و لباس ساتن زرشکی",
-      en: "Woman in soft engagement makeup and a burgundy satin dress",
-    },
-  },
-  salon: {
-    src: salon,
-    width: 1792,
-    height: 1008,
-    alt: {
-      fa: "فضای آرام آتلیه با دیوارهای سبز تیره و آینه‌های روشن",
-      en: "Quiet atelier interior with dark green walls and lit mirrors",
-    },
-  },
-  ritual: {
-    src: ritual,
-    width: 1152,
-    height: 1440,
-    alt: {
-      fa: "دست آرایشگر در حال کشیدن قلم‌مو روی پلک بسته",
-      en: "An artist's hand drawing a fine brush across a closed eyelid",
-    },
-  },
+  /** The client's own portrait with the outfit and background restyled. */
+  hero: picture(
+    "hero",
+    "2:3",
+    "پرتره زنی با موی بسته، گوشواره مروارید و لباس عاجی یقه‌بسته",
+    "Portrait of a woman with a sleek ponytail, pearl earring and a high-necked ivory dress",
+  ),
+  bridalMain: picture(
+    "bridal-main",
+    "3:4",
+    "عروس با لباس یقه‌بسته و تور بلند کنار پنجره",
+    "Bride in a high-necked gown and long veil beside a window",
+  ),
+  engagement: picture(
+    "engagement",
+    "4:5",
+    "زنی با کت بژ که به حلقه‌اش نگاه می‌کند",
+    "Woman in a beige blazer looking at her ring",
+  ),
+  ritual: picture(
+    "ritual",
+    "4:5",
+    "دست آرایشگر در حال کشیدن قلم‌مو روی پلک بسته",
+    "An artist's hand drawing a fine brush across a closed eyelid",
+  ),
+  salon: picture(
+    "salon",
+    "16:9",
+    "فضای روشن آتلیه با دیوارهای عاجی و آینه‌های قوسی",
+    "Bright atelier with ivory walls and arched mirrors",
+  ),
+  conversation: picture(
+    "conversation",
+    "4:5",
+    "زنی با کت‌وشلوار بژ روی مبل کرم، در حال گفتگو",
+    "Woman in a beige suit seated in a cream armchair, mid-conversation",
+  ),
+  notes: picture(
+    "notes",
+    "3:2",
+    "زنی با لباس عاجی که کنار پنجره می‌خندد",
+    "Woman in an ivory dress laughing by a window",
+  ),
+  contact: picture(
+    "contact",
+    "3:4",
+    "زنی با کت بژ و دفترچه در آستانه در قوسی",
+    "Woman in an oatmeal blazer with a notebook beside an arched doorway",
+  ),
+  before: picture(
+    "cmp-before",
+    "4:5",
+    "چهره بدون آرایش با موی ساده",
+    "The face without makeup, hair loosely tied",
+  ),
+  after: picture(
+    "cmp-after",
+    "4:5",
+    "همان چهره با میکاپ عروس و موی مرتب",
+    "The same face with bridal makeup and smooth hair",
+  ),
 } satisfies Record<string, Picture>;
 
 export type Story = Picture & { id: string; title: Text };
@@ -70,68 +91,62 @@ export type Story = Picture & { id: string; title: Text };
 export const stories: Story[] = [
   {
     id: "veil",
-    src: storyVeil,
-    width: 1024,
-    height: 1536,
     title: { fa: "پشت تور", en: "Behind the veil" },
-    alt: {
-      fa: "نیم‌رخ عروس از پشت تور مرواریددوزی‌شده",
-      en: "Bride in profile through a pearl-dotted veil",
-    },
+    ...picture(
+      "story-veil",
+      "2:3",
+      "نیم‌رخ عروس از پشت تور مرواریددوزی‌شده",
+      "Bride in profile through a pearl-dotted veil",
+    ),
   },
   {
     id: "eye",
-    src: storyEye,
-    width: 1536,
-    height: 1024,
     title: { fa: "سایه شامپاینی", en: "Champagne light" },
-    alt: {
-      fa: "نمای نزدیک چشم بسته با سایه شامپاینی",
-      en: "Close-up of a closed eye with champagne shimmer",
-    },
+    ...picture(
+      "story-eye",
+      "3:2",
+      "نمای نزدیک چشم بسته با سایه شامپاینی",
+      "Close-up of a closed eye with champagne shimmer",
+    ),
   },
   {
     id: "updo",
-    src: storyUpdo,
-    width: 1104,
-    height: 1472,
     title: { fa: "بافت و شکوفه", en: "Braid and blossom" },
-    alt: {
-      fa: "شینیون بافته‌شده با گل‌های ریز عاجی",
-      en: "Braided updo with small ivory flowers",
-    },
+    ...picture(
+      "story-updo",
+      "3:4",
+      "شینیون بافته‌شده با گل‌های ریز عاجی",
+      "Braided updo with small ivory flowers",
+    ),
   },
   {
     id: "vanity",
-    src: storyVanity,
-    width: 1024,
-    height: 1024,
     title: { fa: "پیش از مراسم", en: "Before the ceremony" },
-    alt: {
-      fa: "آینه دستی، سنجاق مروارید و روبان زرشکی روی سنگ سبز",
-      en: "Hand mirror, pearl pins and burgundy ribbon on green marble",
-    },
+    ...picture(
+      "story-vanity",
+      "1:1",
+      "آینه دستی، سنجاق مروارید و روبان ابریشمی روی سنگ تراورتن",
+      "Hand mirror, pearl pins and silk ribbon on travertine",
+    ),
   },
   {
     id: "lips",
-    src: storyLips,
-    width: 1152,
-    height: 1440,
-    title: { fa: "زرشکیِ ساتن", en: "Satin burgundy" },
-    alt: {
-      fa: "نمای نزدیک لب‌ها با رژ زرشکی ساتن",
-      en: "Close crop of lips in satin burgundy",
-    },
+    title: { fa: "بژِ ساتن", en: "Satin beige" },
+    ...picture(
+      "story-lips",
+      "4:5",
+      "نمای نزدیک لب‌ها با رژ بژ ساتن و گوشواره مروارید",
+      "Close crop of satin beige lips and a pearl earring",
+    ),
   },
   {
     id: "hands",
-    src: storyHands,
-    width: 1536,
-    height: 1024,
-    title: { fa: "آخرین سنجاق", en: "The last pin" },
-    alt: {
-      fa: "بستن شانه مروارید در موهای عروس",
-      en: "A pearl comb being fastened into a bride's hair",
-    },
+    title: { fa: "آخرین دکمه", en: "The last button" },
+    ...picture(
+      "story-hands",
+      "3:2",
+      "بستن دکمه‌های پشت لباس عروس",
+      "The buttons of a wedding gown being fastened",
+    ),
   },
 ];

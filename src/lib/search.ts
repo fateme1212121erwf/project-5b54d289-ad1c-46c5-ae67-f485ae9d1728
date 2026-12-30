@@ -2,9 +2,10 @@ import type { Lang, Text } from "@/data/types";
 import { bridalPackages, bridalServices } from "@/data/bridal";
 import { serviceCategories, services } from "@/data/services";
 import { productCategories, products } from "@/data/products";
-import { faqs, principles, sections, steps } from "@/data/content";
+import { faqs, principles, sections } from "@/data/content";
+import { articles, guide, looks } from "@/data/editorial";
 
-export type SearchGroup = "bridal" | "services" | "products" | "faq" | "page";
+export type SearchGroup = "bridal" | "services" | "products" | "looks" | "journal" | "faq" | "page";
 
 export type SearchItem = {
   /** DOM id the result leads to. */
@@ -27,7 +28,7 @@ export const searchItems: SearchItem[] = [
   ...bridalPackages.map((p) => ({
     target: `package-${p.id}`,
     group: "bridal" as const,
-    title: { fa: `پکیج ${p.name.fa}`, en: `${p.name.en} package` },
+    title: { fa: `پکیج ${p.name.fa}`, en: `${p.name.en}` },
     detail: {
       fa: `${p.summary.fa}؛ ${p.includes.map((i) => i.fa).join("، ")}`,
       en: `${p.summary.en}: ${p.includes.map((i) => i.en).join(", ")}`,
@@ -53,6 +54,18 @@ export const searchItems: SearchItem[] = [
     detail: withCategory(nameOf(productCategories, p.category), p.description),
     category: p.category,
   })),
+  ...looks.map((l) => ({
+    target: `look-${l.id}`,
+    group: "looks" as const,
+    title: l.name,
+    detail: l.description,
+  })),
+  ...articles.map((a) => ({
+    target: `article-${a.id}`,
+    group: "journal" as const,
+    title: a.title,
+    detail: withCategory(a.topic, a.excerpt),
+  })),
   ...faqs.map((f) => ({
     target: `faq-${f.id}`,
     group: "faq" as const,
@@ -71,7 +84,7 @@ export const searchItems: SearchItem[] = [
     title: p.title,
     detail: p.body,
   })),
-  ...steps.map((s) => ({
+  ...guide.map((s) => ({
     target: "experience",
     group: "page" as const,
     title: s.title,

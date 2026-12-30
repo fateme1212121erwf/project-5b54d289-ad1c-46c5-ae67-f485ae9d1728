@@ -1,97 +1,16 @@
+import { picture, type Picture } from "./images";
 import type { Category, Text } from "./types";
-import type { Picture } from "./images";
-import makeup from "@/assets/img/svc-makeup.jpg";
-import styling from "@/assets/img/svc-styling.jpg";
-import color from "@/assets/img/svc-color.jpg";
-import cut from "@/assets/img/svc-cut.jpg";
-import treatment from "@/assets/img/svc-treatment.jpg";
-import facial from "@/assets/img/svc-facial.jpg";
-import brows from "@/assets/img/svc-brows.jpg";
-import nails from "@/assets/img/svc-nails.jpg";
 
-export type ServiceCategory = Category & { picture: Picture };
-
-const size = { width: 1152, height: 1440 };
-
-export const serviceCategories: ServiceCategory[] = [
-  {
-    id: "makeup",
-    name: { fa: "میکاپ", en: "Makeup" },
-    picture: {
-      ...size,
-      src: makeup,
-      alt: { fa: "زنی با سایه برنزی و چشمان بسته", en: "Woman with bronze eyelids, eyes closed" },
-    },
-  },
-  {
-    id: "styling",
-    name: { fa: "حالت‌دهی مو", en: "Hair styling" },
-    picture: {
-      ...size,
-      src: styling,
-      alt: { fa: "موهای تیره با موج‌های هالیوودی", en: "Dark hair in glossy Hollywood waves" },
-    },
-  },
-  {
-    id: "color",
-    name: { fa: "رنگ مو", en: "Hair coloring" },
-    picture: {
-      ...size,
-      src: color,
-      alt: { fa: "بالیاژ کاراملی روی موی قهوه‌ای بلند", en: "Caramel balayage on long brown hair" },
-    },
-  },
-  {
-    id: "cut",
-    name: { fa: "کوتاهی مو", en: "Haircut" },
-    picture: {
-      ...size,
-      src: cut,
-      alt: { fa: "کوتاهی دقیق مو تا خط فک", en: "Precise bob cut at the jawline" },
-    },
-  },
-  {
-    id: "treatment",
-    name: { fa: "درمان و احیای مو", en: "Hair treatments" },
-    picture: {
-      ...size,
-      src: treatment,
-      alt: {
-        fa: "ماساژ ماسک مو کنار روشویی سنگی",
-        en: "Hair mask being smoothed in at a stone basin",
-      },
-    },
-  },
-  {
-    id: "facial",
-    name: { fa: "مراقبت صورت", en: "Facial care" },
-    picture: {
-      ...size,
-      src: facial,
-      alt: { fa: "ماساژ آرام صورت با روغن", en: "Gentle facial massage with oil" },
-    },
-  },
-  {
-    id: "brows",
-    name: { fa: "ابرو و مژه", en: "Brows and lashes" },
-    picture: {
-      ...size,
-      src: brows,
-      alt: {
-        fa: "شانه‌زدن ابروی طبیعی با برس ریز",
-        en: "Natural brow being combed with a small brush",
-      },
-    },
-  },
-  {
-    id: "nails",
-    name: { fa: "مراقبت ناخن", en: "Nail care" },
-    picture: {
-      ...size,
-      src: nails,
-      alt: { fa: "دست‌هایی با لاک زرشکی براق", en: "Hands with glossy burgundy nails" },
-    },
-  },
+export const serviceCategories: Category[] = [
+  { id: "bridal", name: { fa: "میکاپ عروس", en: "Bridal makeup" } },
+  { id: "makeup", name: { fa: "میکاپ حرفه‌ای", en: "Professional makeup" } },
+  { id: "styling", name: { fa: "حالت‌دهی مو", en: "Hairstyling" } },
+  { id: "color", name: { fa: "رنگ مو", en: "Hair coloring" } },
+  { id: "cut", name: { fa: "کوتاهی مو", en: "Haircut" } },
+  { id: "treatment", name: { fa: "درمان و احیای مو", en: "Hair treatments" } },
+  { id: "facial", name: { fa: "مراقبت صورت", en: "Facial care" } },
+  { id: "brows", name: { fa: "ابرو و مژه", en: "Eyebrows and eyelashes" } },
+  { id: "nails", name: { fa: "مراقبت ناخن", en: "Nail care" } },
 ];
 
 export type Service = {
@@ -100,11 +19,36 @@ export type Service = {
   name: Text;
   description: Text;
   minutes: number;
+  picture: Picture;
   /** Demo starting price in toman. */
   price: number;
 };
 
 export const services: Service[] = [
+  {
+    id: "wedding-day-makeup",
+    category: "bridal",
+    name: { fa: "میکاپ روز عروسی", en: "Wedding-day makeup" },
+    description: {
+      fa: "هماهنگ با لباس، تور و نور مراسم؛ برای ماندن تا آخر شب.",
+      en: "Tuned to your gown, veil and venue light, and made to last the evening.",
+    },
+    picture: picture("svc-bridal-makeup", "4:5", "عروس در حال میکاپ با قلم‌مو", "Bride having powder brushed on"),
+    minutes: 150,
+    price: 16_000_000,
+  },
+  {
+    id: "bridal-makeup-trial",
+    category: "bridal",
+    name: { fa: "تست میکاپ عروس", en: "Bridal makeup trial" },
+    description: {
+      fa: "یک جلسه آرام برای دیدن و تغییردادن میکاپ پیش از روز مراسم.",
+      en: "An unhurried session to see and adjust the look before the day.",
+    },
+    picture: picture("svc-bridal-trial", "4:5", "زنی که در آینه دستی میکاپش را می‌بیند", "Woman checking her makeup in a hand mirror"),
+    minutes: 120,
+    price: 5_200_000,
+  },
   {
     id: "evening-makeup",
     category: "makeup",
@@ -113,6 +57,7 @@ export const services: Service[] = [
       fa: "تمرکز روی چشم‌ها یا لب‌ها، با پوستی که هنوز شبیه پوست است.",
       en: "Emphasis on eyes or lips, with skin that still looks like skin.",
     },
+    picture: picture("svc-evening-makeup", "4:5", "زنی با سایه دودی خاکی و بلوز ساتن", "Woman with taupe smoky eyes and a satin blouse"),
     minutes: 90,
     price: 4_200_000,
   },
@@ -124,6 +69,7 @@ export const services: Service[] = [
       fa: "پوششی سبک برای مهمانی‌های روز، عکاسی و جلسات مهم.",
       en: "Light coverage for daytime gatherings, portraits and important meetings.",
     },
+    picture: picture("svc-soft-makeup", "4:5", "زنی با میکاپ شفاف در نور پنجره", "Woman with dewy makeup in window light"),
     minutes: 60,
     price: 2_800_000,
   },
@@ -135,6 +81,7 @@ export const services: Service[] = [
       fa: "حجم طبیعی یا موج‌های براق، متناسب با جنس موی شما.",
       en: "Natural volume or polished waves, chosen for your hair type.",
     },
+    picture: picture("svc-blow-dry", "4:5", "براشینگ موهای موج‌دار بلند", "Long waves being blow-dried"),
     minutes: 60,
     price: 1_600_000,
   },
@@ -146,6 +93,7 @@ export const services: Service[] = [
       fa: "شینیون ساده یا بافته‌شده که تا پایان شب مرتب می‌ماند.",
       en: "A clean or braided updo that stays composed all evening.",
     },
+    picture: picture("svc-evening-updo", "4:5", "شینیون پیچیده با سنجاق مروارید", "Twisted chignon with pearl pins"),
     minutes: 90,
     price: 3_400_000,
   },
@@ -157,6 +105,7 @@ export const services: Service[] = [
       fa: "روشنی تدریجی و دست‌ساز، بدون خط رشد مشخص.",
       en: "Hand-painted, gradual lightness without a hard regrowth line.",
     },
+    picture: picture("svc-balayage", "4:5", "بالیاژ عسلی روی موی بلند", "Honey balayage on long hair"),
     minutes: 240,
     price: 9_800_000,
   },
@@ -168,6 +117,7 @@ export const services: Service[] = [
       fa: "یکدست‌کردن ریشه با رنگ موجود مو.",
       en: "Roots blended evenly into your existing color.",
     },
+    picture: picture("svc-root-color", "4:5", "گذاشتن رنگ روی ریشه مو", "Color being applied to the roots"),
     minutes: 120,
     price: 3_200_000,
   },
@@ -179,6 +129,7 @@ export const services: Service[] = [
       fa: "گفت‌وگو، کوتاهی و حالت‌دهی بر اساس فرم صورت و عادت‌های روزانه.",
       en: "Conversation, cut and finish, based on face shape and daily habits.",
     },
+    picture: picture("svc-signature-cut", "4:5", "کوتاهی دقیق باب", "A precise bob being cut"),
     minutes: 75,
     price: 2_200_000,
   },
@@ -190,6 +141,7 @@ export const services: Service[] = [
       fa: "یک اصلاح کوتاه برای حفظ فرم میان دو کوتاهی.",
       en: "A short tidy-up to keep the shape between cuts.",
     },
+    picture: picture("svc-fringe-trim", "4:5", "مرتب‌کردن چتری با قیچی", "Fringe being trimmed"),
     minutes: 30,
     price: 900_000,
   },
@@ -201,6 +153,7 @@ export const services: Service[] = [
       fa: "ماسک، بخار ملایم و ماساژ برای موهای خشک یا رنگ‌شده.",
       en: "Mask, gentle steam and massage for dry or colored hair.",
     },
+    picture: picture("svc-deep-repair", "4:5", "ماسک مو کنار روشویی سنگی", "Hair mask at a stone basin"),
     minutes: 90,
     price: 3_600_000,
   },
@@ -212,6 +165,7 @@ export const services: Service[] = [
       fa: "پاک‌سازی و ماساژ آرام کف سر، پیش از هر حالت‌دهی.",
       en: "A calm scalp cleanse and massage, before any styling.",
     },
+    picture: picture("svc-scalp-ritual", "4:5", "ماساژ آرام کف سر", "Gentle scalp massage"),
     minutes: 45,
     price: 1_900_000,
   },
@@ -223,6 +177,7 @@ export const services: Service[] = [
       fa: "پاک‌سازی، ماسک و ماساژ صورت برای پوستی آرام و شاداب.",
       en: "Cleanse, mask and facial massage for calm, fresh-looking skin.",
     },
+    picture: picture("svc-glow-facial", "4:5", "ماساژ کرم روی صورت", "Cream massaged onto the face"),
     minutes: 75,
     price: 3_100_000,
   },
@@ -234,6 +189,7 @@ export const services: Service[] = [
       fa: "آب‌رسانی ملایم تا میکاپ یکنواخت‌تر روی پوست بنشیند.",
       en: "Gentle hydration so makeup sits more evenly.",
     },
+    picture: picture("svc-skin-prep", "4:5", "زنی در حال زدن سرم به گونه", "Woman pressing serum onto her cheek"),
     minutes: 60,
     price: 2_600_000,
   },
@@ -245,6 +201,7 @@ export const services: Service[] = [
       fa: "اصلاح با حفظ پُری و خط طبیعی ابرو.",
       en: "Shaping that keeps the brow's fullness and natural line.",
     },
+    picture: picture("svc-brow-shaping", "4:5", "شانه‌زدن ابروی طبیعی", "Natural brow being combed"),
     minutes: 30,
     price: 800_000,
   },
@@ -256,6 +213,7 @@ export const services: Service[] = [
       fa: "حالت‌دادن به مژه‌های خودتان، بدون اکستنشن.",
       en: "A lift for your own lashes, without extensions.",
     },
+    picture: picture("svc-lash-lift", "4:5", "نمای نزدیک مژه‌های طبیعی", "Close view of natural lashes"),
     minutes: 60,
     price: 1_700_000,
   },
@@ -267,6 +225,7 @@ export const services: Service[] = [
       fa: "فرم‌دهی، مراقبت کوتیکول و لاک انتخابی شما.",
       en: "Shaping, cuticle care and a polish of your choice.",
     },
+    picture: picture("svc-manicure", "4:5", "دست‌هایی با لاک بژ شفاف", "Hands with sheer nude polish"),
     minutes: 50,
     price: 1_100_000,
   },
@@ -278,6 +237,7 @@ export const services: Service[] = [
       fa: "رنگ براق و یکدست برای ماندگاری بیشتر.",
       en: "Glossy, even color with a longer wear.",
     },
+    picture: picture("svc-gel-polish", "4:5", "زدن لاک ژل موکا", "Mocha gel polish being applied"),
     minutes: 70,
     price: 1_500_000,
   },

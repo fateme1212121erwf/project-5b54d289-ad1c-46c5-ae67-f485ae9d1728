@@ -12,6 +12,8 @@ const groups: { id: SearchGroup; name: Text }[] = [
   { id: "bridal", name: { fa: "عروس و پکیج‌ها", en: "Bridal and packages" } },
   { id: "services", name: { fa: "خدمات", en: "Services" } },
   { id: "products", name: { fa: "محصولات", en: "Products" } },
+  { id: "looks", name: { fa: "سبک‌ها", en: "Looks" } },
+  { id: "journal", name: { fa: "ژورنال", en: "Journal" } },
   { id: "faq", name: { fa: "پرسش‌ها", en: "Questions" } },
   { id: "page", name: { fa: "بخش‌های سایت", en: "On this page" } },
 ];
@@ -27,7 +29,7 @@ const suggestions: Text[] = [
 function Marked({ text, query }: { text: string; query: string }) {
   return highlight(text, query).map((run, i) =>
     run.hit ? (
-      <mark key={i} className="bg-gold text-background">
+      <mark key={i} className="bg-(--champagne) text-foreground">
         {run.text}
       </mark>
     ) : (
@@ -118,7 +120,7 @@ export function SiteSearch() {
         <Search className="size-5" strokeWidth={1.5} />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="arrive fixed inset-0 z-50 bg-(--ink)/80" />
+        <Dialog.Overlay className="arrive fixed inset-0 z-50 bg-scrim" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={(event) => {
@@ -131,7 +133,7 @@ export function SiteSearch() {
             jumpTo(destination.current);
             destination.current = null;
           }}
-          className="noir-deep arrive fixed inset-x-0 top-0 z-50 flex max-h-dvh flex-col border-b md:max-h-[85dvh]"
+          className="soft arrive fixed inset-x-0 top-0 z-50 flex max-h-dvh flex-col border-b md:max-h-[85dvh]"
         >
           <Dialog.Title className="sr-only">{label}</Dialog.Title>
           <div className="shell flex items-center gap-2 border-b py-4 md:py-7">
