@@ -1,23 +1,87 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BeautyEdit } from "@/components/elena/beauty-edit";
+import { Bridal } from "@/components/elena/bridal";
+import { Contact } from "@/components/elena/contact";
+import { Faq } from "@/components/elena/faq";
+import { Hero } from "@/components/elena/hero";
+import { Services } from "@/components/elena/services";
+import { SiteProvider, useSite } from "@/components/elena/site-context";
+import { SiteFooter } from "@/components/elena/site-footer";
+import { SiteHeader, StickyConsultation } from "@/components/elena/site-header";
+import { Stories } from "@/components/elena/stories";
+import { Difference, Experience, Notes, Team } from "@/components/elena/story-sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+/** Language and filters live in the address, so a link or reload keeps them. */
+type HomeSearch = { lang?: "en"; service?: string; product?: string };
+
+const meta = {
+  fa: {
+    title: "ELENA | آتلیه عروس و زیبایی در تهران",
+    description:
+      "النا، آتلیه نمایشی عروس و زیبایی در تهران: میکاپ و شینیون عروس، خدمات نامزدی، مراقبت پوست، مو و ناخن.",
+  },
+  en: {
+    title: "ELENA | Bridal and beauty atelier in Tehran",
+    description:
+      "ELENA is a demonstration bridal and beauty atelier in Tehran: bridal hair and makeup, engagement styling, skin, hair and nail care.",
+  },
+};
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  validateSearch: (search: Record<string, unknown>): HomeSearch => ({
+    ...(search["lang"] === "en" && { lang: "en" as const }),
+    ...(typeof search["service"] === "string" && { service: search["service"] }),
+    ...(typeof search["product"] === "string" && { product: search["product"] }),
+  }),
+  head: ({ match }) => {
+    const { title, description } = meta[match.search.lang ?? "fa"];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function SkipLink() {
+  const { t } = useSite();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground"
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+      {t({ fa: "رفتن به محتوای اصلی", en: "Skip to main content" })}
+    </a>
+  );
+}
+
+function Home() {
+  const { lang } = Route.useSearch();
+  return (
+    <SiteProvider lang={lang ?? "fa"}>
+      <SkipLink />
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="outline-hidden">
+        <Hero />
+        <Bridal />
+        <Services />
+        <Difference />
+        <Experience />
+        <Team />
+        <Stories />
+        <BeautyEdit />
+        <Notes />
+        <Faq />
+        <Contact />
+      </main>
+      <SiteFooter />
+      <StickyConsultation />
+    </SiteProvider>
   );
 }
