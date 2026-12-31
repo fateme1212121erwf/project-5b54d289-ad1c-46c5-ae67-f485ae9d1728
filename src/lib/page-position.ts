@@ -60,3 +60,33 @@ export function useActiveSection(
   }, [key, keepLast, line]);
   return active;
 }
+
+/**
+ * Lets [data-reveal] elements arrive as they enter the screen. Only elements still
+ * below it are hidden, so content shows even when this never runs.
+ */
+export function useScrollReveal() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.removeAttribute("data-wait");
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+    for (const element of document.querySelectorAll("[data-reveal]")) {
+      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      element.setAttribute("data-wait", "");
+      observer.observe(element);
+    }
+    return () => {
+      observer.disconnect();
+      for (const element of document.querySelectorAll("[data-wait]")) {
+        element.removeAttribute("data-wait");
+      }
+    };
+  }, []);
+}
