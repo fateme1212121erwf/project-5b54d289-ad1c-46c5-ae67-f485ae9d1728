@@ -74,7 +74,7 @@ export function Services() {
                   className="mb-5 aspect-3/2 lg:hidden"
                   imgClassName="object-[50%_35%]"
                 />
-                <h3 className="display title-sm text-gold">{t(category.name)}</h3>
+                <h3 className="display title-sm text-detail">{t(category.name)}</h3>
                 <ul className="mt-3 border-t">
                   {services
                     .filter((service) => service.category === category.id)

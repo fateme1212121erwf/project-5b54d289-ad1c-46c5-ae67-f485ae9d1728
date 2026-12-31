@@ -269,14 +269,14 @@ export function Contact() {
           <dl className="mt-10 space-y-6 lg:mt-auto lg:pt-10">
             {contactDetails.map((detail) => (
               <div key={detail.label.en}>
-                <dt className="text-sm text-gold">{t(detail.label)}</dt>
+                <dt className="text-sm text-detail">{t(detail.label)}</dt>
                 <dd className="text-lg">
                   <span {...(detail.ltr && { dir: "ltr" })}>{t(detail.value)}</span>
                 </dd>
               </div>
             ))}
             <div>
-              <dt className="text-sm text-gold">
+              <dt className="text-sm text-detail">
                 {t({ fa: "شبکه‌های اجتماعی نمایشی", en: "Demo social links" })}
               </dt>
               <dd className="flex flex-wrap gap-x-6">
@@ -308,7 +308,7 @@ export function SocialLinks() {
       href={link.href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex min-h-11 items-center underline decoration-gold underline-offset-8 hover:text-gold"
+      className="inline-flex min-h-11 items-center underline decoration-champagne underline-offset-8 hover:text-detail"
     >
       {t(link.name)}
       <span className="sr-only">

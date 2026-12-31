@@ -9,7 +9,7 @@ import { useSite } from "./site-context";
 
 const route = getRouteApi("/");
 const link =
-  "flex min-h-11 cursor-pointer items-center text-start text-muted-foreground hover:text-gold";
+  "flex min-h-11 cursor-pointer items-center text-start text-muted-foreground hover:text-detail";
 
 export function SiteFooter() {
   const { t } = useSite();
@@ -29,7 +29,7 @@ export function SiteFooter() {
           </div>
           <a
             href="#top"
-            className="inline-flex min-h-12 items-center gap-3 border px-5 hover:border-gold hover:text-gold"
+            className="inline-flex min-h-12 items-center gap-3 border px-5 hover:border-champagne hover:text-detail"
           >
             {t({ fa: "بازگشت به بالا", en: "Back to top" })}
             <ArrowUp aria-hidden className="size-4" strokeWidth={1.5} />
@@ -38,7 +38,7 @@ export function SiteFooter() {
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-12 lg:grid-cols-[3fr_3fr_2fr_2fr]">
           <nav aria-labelledby="footer-nav">
-            <h2 id="footer-nav" className="mb-2 text-sm text-gold">
+            <h2 id="footer-nav" className="mb-2 text-sm text-detail">
               {t({ fa: "در این صفحه", en: "On this page" })}
             </h2>
             <ul className="lg:columns-2">
@@ -52,7 +52,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <nav aria-labelledby="footer-services">
-            <h2 id="footer-services" className="mb-2 text-sm text-gold">
+            <h2 id="footer-services" className="mb-2 text-sm text-detail">
               {t({ fa: "خدمات", en: "Services" })}
             </h2>
             <ul className="lg:columns-2">
@@ -77,7 +77,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <div>
-            <h2 className="mb-2 text-sm text-gold">
+            <h2 className="mb-2 text-sm text-detail">
               {t({ fa: "تماس نمایشی", en: "Demo contact" })}
             </h2>
             {contactDetails.map((detail) => (
@@ -87,7 +87,7 @@ export function SiteFooter() {
             ))}
           </div>
           <div>
-            <h2 className="mb-2 text-sm text-gold">
+            <h2 className="mb-2 text-sm text-detail">
               {t({ fa: "شبکه‌های اجتماعی نمایشی", en: "Demo social links" })}
             </h2>
             <div className="flex flex-col items-start">

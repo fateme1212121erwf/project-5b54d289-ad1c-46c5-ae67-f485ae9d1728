@@ -71,7 +71,7 @@ export function BeautyEdit() {
                 <div
                   className={cn("flex flex-1 flex-col", broad && "sm:justify-end sm:py-6 sm:pe-6")}
                 >
-                  {category && <p className="text-sm text-gold">{t(category.name)}</p>}
+                  {category && <p className="text-sm text-detail">{t(category.name)}</p>}
                   <h3
                     className={cn(
                       "display leading-snug",

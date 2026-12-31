@@ -17,7 +17,7 @@ const places: Record<string, string> = {
 };
 
 const arrow =
-  "grid size-12 shrink-0 cursor-pointer place-items-center border hover:border-gold hover:text-gold";
+  "grid size-12 shrink-0 cursor-pointer place-items-center border hover:border-champagne hover:text-detail";
 
 export function Stories() {
   const { t, dir, number } = useSite();
@@ -91,7 +91,7 @@ export function Stories() {
                   <Dialog.Title className="display title-sm">{t(story.title)}</Dialog.Title>
                   <Dialog.Close
                     aria-label={t({ fa: "بستن تصویر", en: "Close image" })}
-                    className="grid size-12 cursor-pointer place-items-center hover:text-gold"
+                    className="grid size-12 cursor-pointer place-items-center hover:text-detail"
                   >
                     <X className="size-6" strokeWidth={1.4} />
                   </Dialog.Close>

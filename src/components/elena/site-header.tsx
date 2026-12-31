@@ -29,7 +29,7 @@ function LanguageToggle() {
       lang={toEnglish ? "en" : "fa"}
       aria-label={toEnglish ? "Switch to English" : "نمایش سایت به فارسی"}
       className={cn(
-        "grid h-11 min-w-11 place-items-center px-2 transition-colors hover:text-gold",
+        "grid h-11 min-w-11 place-items-center px-2 transition-colors hover:text-detail",
         toEnglish ? "font-latin text-lg" : "font-persian text-sm",
       )}
     >
@@ -50,7 +50,7 @@ function MobileMenu({ active }: { active: string }) {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
         aria-label={t({ fa: "باز کردن فهرست", en: "Open menu" })}
-        className="grid size-11 cursor-pointer place-items-center hover:text-gold xl:hidden"
+        className="grid size-11 cursor-pointer place-items-center hover:text-detail xl:hidden"
       >
         <Menu className="size-6" strokeWidth={1.4} />
       </Dialog.Trigger>
@@ -72,7 +72,7 @@ function MobileMenu({ active }: { active: string }) {
             <Wordmark className="text-2xl" />
             <Dialog.Close
               aria-label={t({ fa: "بستن فهرست", en: "Close menu" })}
-              className="grid size-11 cursor-pointer place-items-center hover:text-gold"
+              className="grid size-11 cursor-pointer place-items-center hover:text-detail"
             >
               <X className="size-6" strokeWidth={1.4} />
             </Dialog.Close>
@@ -87,7 +87,7 @@ function MobileMenu({ active }: { active: string }) {
                 type="button"
                 {...(active === section.id && { "aria-current": "true" as const })}
                 onClick={() => go(section.id)}
-                className="display title-sm flex min-h-13 w-full cursor-pointer items-center border-b text-start hover:text-gold aria-current:text-gold"
+                className="display title-sm flex min-h-13 w-full cursor-pointer items-center border-b text-start hover:text-detail aria-current:text-detail"
               >
                 {t(section.name)}
               </button>
@@ -133,7 +133,7 @@ export function SiteHeader() {
               key={section.id}
               href={`#${section.id}`}
               {...(active === section.id && { "aria-current": "true" as const })}
-              className="flex min-h-11 items-center px-3.5 text-[0.95rem] underline-offset-8 transition-colors hover:text-gold aria-current:text-gold aria-current:underline"
+              className="flex min-h-11 items-center px-3.5 text-[0.95rem] underline-offset-8 transition-colors hover:text-detail aria-current:text-detail aria-current:underline"
             >
               {t(section.name)}
             </a>

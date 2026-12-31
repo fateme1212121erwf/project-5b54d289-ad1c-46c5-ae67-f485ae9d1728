@@ -1,4 +1,5 @@
 import { cva } from "class-variance-authority";
+import type { CSSProperties } from "react";
 import type { Text } from "@/data/types";
 import type { Picture } from "@/data/images";
 import { cn } from "@/lib/utils";
@@ -10,13 +11,16 @@ export const ctaClass = cva(
   {
     variants: {
       variant: {
-        solid: "bg-primary text-primary-foreground hover:bg-foreground hover:text-background",
+        solid: "bg-primary text-primary-foreground hover:bg-(--charcoal)",
         line: "border border-input text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
       },
     },
     defaultVariants: { variant: "solid" },
   },
 );
+
+/** Delays an element in a staggered reveal by its place in the group. */
+export const reveal = (step: number) => ({ "--step": step }) as CSSProperties;
 
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -46,7 +50,7 @@ export function SectionTitle({
   const { t, lang } = useSite();
   const other = lang === "fa" ? "en" : "fa";
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div data-reveal="text" className={cn("max-w-3xl", className)}>
       <h2 id={id} className="display title-lg">
         {t(title)}
       </h2>
@@ -55,7 +59,7 @@ export function SectionTitle({
         lang={other}
         dir={other === "fa" ? "rtl" : "ltr"}
         className={cn(
-          "mt-1 w-fit text-gold",
+          "mt-1 w-fit text-detail",
           other === "en" ? "font-latin text-2xl italic lg:text-3xl" : "font-persian text-lg",
         )}
       >
@@ -76,7 +80,7 @@ export function AiLabel({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "noir-deep pointer-events-none absolute start-0 bottom-0 z-10 px-2.5 py-1 text-[0.7rem] leading-relaxed",
+        "pointer-events-none absolute start-0 bottom-0 z-10 bg-(--soft-white)/90 px-2.5 py-1 text-[0.7rem] leading-relaxed text-(--espresso)",
         className,
       )}
     >
@@ -90,18 +94,22 @@ export function ConceptImage({
   picture,
   className,
   imgClassName,
-  sizes,
   decorative = false,
+  step,
 }: {
   picture: Picture;
   className?: string;
   imgClassName?: string;
-  sizes?: string;
   decorative?: boolean;
+  /** Place in a staggered group; leave out inside an element that already reveals. */
+  step?: number;
 }) {
   const { t } = useSite();
   return (
-    <span className={cn("relative block overflow-hidden bg-muted", className)}>
+    <span
+      {...(step !== undefined && { "data-reveal": "image", style: reveal(step) })}
+      className={cn("relative block overflow-hidden bg-muted", className)}
+    >
       <img
         src={picture.src}
         width={picture.width}
@@ -109,7 +117,6 @@ export function ConceptImage({
         alt={decorative ? "" : t(picture.alt)}
         loading="lazy"
         decoding="async"
-        {...(sizes ? { sizes } : {})}
         className={cn("size-full object-cover", imgClassName)}
       />
       <AiLabel />
@@ -129,7 +136,7 @@ export function DemoPrice({
   const { t, number } = useSite();
   return (
     <p className={cn("leading-relaxed", className)}>
-      <span className="block text-xs text-gold">{t({ fa: "قیمت نمایشی", en: "Demo price" })}</span>
+      <span className="block text-xs text-detail">{t({ fa: "قیمت نمایشی", en: "Demo price" })}</span>
       <span className="whitespace-nowrap">
         {from && `${t({ fa: "از", en: "from" })} `}
         {number(value)} {t({ fa: "تومان", en: "toman" })}
@@ -160,7 +167,7 @@ export function InquiryButton({
         jumpTo("contact");
       }}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center border-b border-gold text-sm font-medium transition-colors hover:border-foreground hover:text-gold",
+        "inline-flex min-h-11 cursor-pointer items-center border-b border-champagne text-sm font-medium transition-colors hover:border-foreground hover:text-detail",
         className,
       )}
     >

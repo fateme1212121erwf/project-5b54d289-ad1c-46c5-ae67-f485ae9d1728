@@ -36,7 +36,9 @@
   --font-display: var(--type-display);
   --font-latin: "Cormorant Garamond Variable", Georgia, serif;
   --font-persian: "Estedad Variable", "Vazirmatn Variable", Tahoma, sans-serif;
-  --color-gold: var(--gold);
+  --color-detail: var(--detail);
+  --color-champagne: var(--champagne);
+  --color-scrim: var(--scrim);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -67,82 +69,85 @@
 }
 
 :root {
-  /* Brand palette */
-  --forest: oklch(0.277 0.037 181);
-  --ink: oklch(0.199 0.021 178.9);
-  --burgundy: oklch(0.395 0.101 1.1);
-  --burgundy-deep: oklch(0.298 0.07 358);
-  --antique-gold: oklch(0.698 0.072 82.3);
-  --ivory: oklch(0.951 0.013 82.4);
-  --champagne: oklch(0.904 0.021 79.1);
+  /* Brand palette: Quiet Luxury */
+  --ivory: oklch(0.973 0.007 88.6); /* F8F6F1 */
+  --soft-white: oklch(0.988 0.004 91.4); /* FCFBF8 */
+  --sand: oklch(0.905 0.02 79); /* E8DFD2 */
+  --beige: oklch(0.841 0.031 72); /* D8C8B5 */
+  --taupe: oklch(0.785 0.027 72); /* C4B6A6 */
+  --greige: oklch(0.755 0.019 72); /* B7ADA2 */
+  --mocha: oklch(0.585 0.029 71); /* 887A6C */
+  --espresso: oklch(0.408 0.02 68); /* 51483F */
+  --charcoal: oklch(0.272 0.008 68); /* 292723 */
+  --champagne: oklch(0.776 0.038 82); /* C5B49C */
 
   --type-display: "Estedad Variable", "Vazirmatn Variable", Tahoma, sans-serif;
   --type-body: "Vazirmatn Variable", Tahoma, sans-serif;
   --radius: 2px;
+  --scrim: oklch(0.408 0.02 68 / 45%);
+  --rail: 0rem;
+  --dock: 4.25rem;
 }
 
-/* Light scope: the page default, also used inside dark sections */
+@media (width >= 64rem) {
+  :root {
+    --rail: 4.5rem;
+    --dock: 0rem;
+  }
+}
+
+/* Every section paints its surface with one of these scopes. */
 :root,
 .ivory {
   --background: var(--ivory);
-  --foreground: var(--forest);
-  --card: var(--champagne);
-  --card-foreground: var(--forest);
-  --popover: var(--ivory);
-  --popover-foreground: var(--forest);
-  --primary: var(--burgundy);
-  --primary-foreground: var(--ivory);
-  --secondary: var(--champagne);
-  --secondary-foreground: var(--forest);
-  --muted: var(--champagne);
-  --muted-foreground: oklch(0.42 0.03 178);
-  --accent: var(--champagne);
-  --accent-foreground: var(--forest);
-  --destructive: oklch(0.45 0.16 22);
-  --destructive-foreground: var(--ivory);
-  --border: oklch(0.277 0.037 181 / 22%);
-  --input: oklch(0.277 0.037 181 / 55%);
-  --ring: var(--burgundy);
-  /* Gold darkened until small text on ivory passes AA */
-  --gold: oklch(0.45 0.064 80);
+  --foreground: var(--charcoal);
+  --card: var(--soft-white);
+  --card-foreground: var(--charcoal);
+  --popover: var(--soft-white);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--espresso);
+  --primary-foreground: var(--soft-white);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--sand);
+  --muted-foreground: oklch(0.47 0.022 68);
+  --accent: var(--sand);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.45 0.12 35);
+  --destructive-foreground: var(--soft-white);
+  --border: oklch(0.408 0.02 68 / 18%);
+  --input: oklch(0.408 0.02 68 / 62%);
+  --ring: var(--espresso);
+  /* Mocha, darkened until small text passes AA on this surface */
+  --detail: oklch(0.51 0.028 70);
+}
+
+.soft {
+  --background: var(--soft-white);
+  --card: var(--ivory);
+}
+
+.sand {
+  --background: var(--sand);
+  --card: var(--ivory);
+  --muted: var(--beige);
+  --accent: var(--beige);
+  --detail: oklch(0.47 0.026 70);
+}
+
+.beige {
+  --background: var(--beige);
+  --card: var(--sand);
+  --muted: var(--taupe);
+  --accent: var(--sand);
+  --muted-foreground: var(--espresso);
+  --detail: var(--espresso);
+  --border: oklch(0.408 0.02 68 / 28%);
 }
 
 html[lang="en"] {
   --type-display: "Cormorant Garamond Variable", Georgia, serif;
   --type-body: "Manrope Variable", system-ui, sans-serif;
-}
-
-/* Section scopes: each one repaints the same semantic tokens. */
-.champagne {
-  --background: var(--champagne);
-  --card: var(--ivory);
-}
-
-.noir,
-.noir-deep,
-.wine {
-  --background: var(--forest);
-  --foreground: var(--ivory);
-  --card: var(--ink);
-  --card-foreground: var(--ivory);
-  --muted: var(--ink);
-  --muted-foreground: oklch(0.83 0.018 95);
-  --accent: var(--burgundy);
-  --accent-foreground: var(--ivory);
-  --border: oklch(0.951 0.013 82.4 / 20%);
-  --input: oklch(0.951 0.013 82.4 / 50%);
-  --ring: var(--antique-gold);
-  --gold: var(--antique-gold);
-}
-
-.noir-deep {
-  --background: var(--ink);
-  --card: var(--forest);
-}
-
-.wine {
-  --background: var(--burgundy-deep);
-  --gold: oklch(0.76 0.07 82.3);
 }
 
 @layer base {
@@ -152,7 +157,7 @@ html[lang="en"] {
 
   html {
     scroll-padding-top: 5.5rem;
-    background-color: var(--ink);
+    background-color: var(--ivory);
   }
 
   body {
@@ -167,10 +172,10 @@ html[lang="en"] {
     line-height: 1.7;
   }
 
-  .champagne,
-  .noir,
-  .noir-deep,
-  .wine {
+  .ivory,
+  .soft,
+  .sand,
+  .beige {
     background-color: var(--background);
     color: var(--foreground);
   }
@@ -181,8 +186,8 @@ html[lang="en"] {
   }
 
   ::selection {
-    background-color: var(--burgundy);
-    color: var(--ivory);
+    background-color: var(--beige);
+    color: var(--charcoal);
   }
 
   h1,
@@ -234,59 +239,60 @@ html[lang="en"] {
   padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
-/* The approved hero: the portrait sinks into the green on every open edge. */
+/* The hero portrait dissolves into the ivory on its reading side. */
 @utility hero-veil {
   --inner: right;
-  --outer: left;
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, var(--background) 2%, transparent 42%),
-    linear-gradient(to bottom, var(--background), transparent 16%),
-    radial-gradient(
-      ellipse 62% 60% at 50% 40%,
-      transparent 45%,
-      color-mix(in oklab, var(--background) 78%, transparent) 100%
-    );
+  background: linear-gradient(to top, var(--background), transparent 30%);
 
   html[dir="ltr"] & {
     --inner: left;
-    --outer: right;
   }
 
   @media (width >= 64rem) {
-    background:
-      linear-gradient(to var(--inner), transparent 48%, var(--background) 97%),
-      linear-gradient(to var(--outer), transparent 78%, var(--background) 112%),
-      linear-gradient(to top, var(--background) 0%, transparent 34%),
-      linear-gradient(to bottom, var(--background) 0%, transparent 18%),
-      radial-gradient(
-        ellipse 60% 66% at 48% 42%,
-        transparent 48%,
-        color-mix(in oklab, var(--background) 72%, transparent) 100%
-      );
+    background: linear-gradient(to var(--inner), transparent 62%, var(--background) 99%);
   }
 }
 
-@utility fade-down {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--background) 85%, transparent),
-    color-mix(in oklab, var(--background) 62%, transparent) 38%,
-    color-mix(in oklab, var(--background) 15%, transparent) 62%,
-    var(--background)
-  );
-}
+/*
+ * Scroll reveals. Content is visible by default: `useScrollReveal` marks only what
+ * is still below the screen with data-wait and clears it on arrival.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @media screen {
+    [data-reveal] {
+      transition:
+        opacity 900ms cubic-bezier(0.22, 0.7, 0.25, 1),
+        translate 900ms cubic-bezier(0.22, 0.7, 0.25, 1);
+      transition-delay: calc(var(--step, 0) * 90ms);
+    }
 
-@utility reveal {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation-name: rise;
-      animation-duration: auto;
-      animation-timing-function: ease-out;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+    [data-reveal][data-wait] {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+
+    [data-reveal="image"] img {
+      transition: scale 1400ms cubic-bezier(0.22, 0.7, 0.25, 1);
+      transition-delay: calc(var(--step, 0) * 90ms);
+    }
+
+    [data-reveal="image"][data-wait] {
+      translate: none;
+    }
+
+    [data-reveal="image"][data-wait] img {
+      scale: 1.07;
+    }
+
+    [data-reveal="text"] > :first-child {
+      clip-path: inset(-0.2em 0 -0.2em 0);
+      transition: clip-path 1100ms cubic-bezier(0.22, 0.7, 0.25, 1);
+    }
+
+    [data-reveal="text"][data-wait] > :first-child {
+      clip-path: inset(-0.2em 0 100% 0);
     }
   }
 }
@@ -309,24 +315,27 @@ html[lang="en"] {
   }
 }
 
+@utility typing-dot {
+  animation: typing 1.2s ease-in-out infinite;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
 /* Marks the item a search result led to. */
 [data-found] {
   animation: found 2.4s ease-out;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0.15;
-    translate: 0 28px;
-  }
-}
-
 @keyframes drift {
   from {
-    scale: 1.1;
+    scale: 1.12;
+    translate: 0 -2.5%;
   }
   to {
-    scale: 1;
+    scale: 1.06;
+    translate: 0 2.5%;
   }
 }
 
@@ -336,10 +345,23 @@ html[lang="en"] {
   }
 }
 
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+
 @keyframes found {
   0%,
   60% {
-    box-shadow: 0 0 0 2px var(--gold);
+    box-shadow: 0 0 0 2px var(--mocha);
   }
   100% {
     box-shadow: 0 0 0 2px transparent;

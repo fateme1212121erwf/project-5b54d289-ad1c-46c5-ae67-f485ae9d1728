@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ELENA | آتلیه عروس و زیبایی" },
       { name: "description", content: "النا، آتلیه نمایشی عروس و زیبایی در تهران" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#0B1916" },
+      { name: "theme-color", content: "#F8F6F1" },
       { property: "og:title", content: "ELENA | آتلیه عروس و زیبایی" },
       { property: "og:description", content: "النا، آتلیه نمایشی عروس و زیبایی در تهران" },
       { property: "og:type", content: "website" },

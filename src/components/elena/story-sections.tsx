@@ -62,11 +62,11 @@ export function Experience() {
             <li
               key={step.title.en}
               className={cn(
-                "reveal border-s border-gold ps-6 lg:border-s-0 lg:border-t lg:pe-8 lg:ps-0 lg:pt-6",
+                "reveal border-s border-champagne ps-6 lg:border-s-0 lg:border-t lg:pe-8 lg:ps-0 lg:pt-6",
                 offsets[i],
               )}
             >
-              <span aria-hidden className="display text-3xl text-gold">
+              <span aria-hidden className="display text-3xl text-detail">
                 {number(0)}
                 {number(i + 1)}
               </span>
@@ -102,7 +102,7 @@ export function Team() {
             <article key={member.id} className={cn("reveal", frames[i])}>
               <ConceptImage picture={member.picture} className="aspect-3/4" />
               <h3 className="display title-sm mt-5">{t(member.name)}</h3>
-              <p className="text-sm text-gold">{t(member.role)}</p>
+              <p className="text-sm text-detail">{t(member.role)}</p>
               <p className="mt-2 max-w-[38ch] text-muted-foreground">{t(member.note)}</p>
             </article>
           ))}
@@ -125,7 +125,7 @@ export function Notes() {
             title={{ fa: "یادداشت‌ها", en: "Client notes" }}
             echo={{ fa: "یادداشت‌ها", en: "Client Notes" }}
           />
-          <p className="mt-8 border-s-2 border-gold ps-4">
+          <p className="mt-8 border-s-2 border-champagne ps-4">
             {t({
               fa: "نمونه‌نظرات نمایشی؛ بازخورد واقعی مشتریان نیستند.",
               en: "Fictional sample reviews; not real client feedback.",
@@ -153,7 +153,7 @@ export function Notes() {
                 type="button"
                 aria-pressed={item.id === current}
                 onClick={() => setCurrent(item.id)}
-                className="-mt-px min-h-16 cursor-pointer border-t border-transparent py-4 text-start text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-gold aria-pressed:text-foreground"
+                className="-mt-px min-h-16 cursor-pointer border-t border-transparent py-4 text-start text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-champagne aria-pressed:text-foreground"
               >
                 <span className="block font-medium">{t(item.name)}</span>
                 <span className="text-sm">{t(item.occasion)}</span>

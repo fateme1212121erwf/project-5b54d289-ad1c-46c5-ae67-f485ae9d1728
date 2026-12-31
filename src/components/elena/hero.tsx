@@ -25,7 +25,7 @@ export function Hero() {
 
       <div className="shell relative -mt-28 pb-16 lg:mt-0 lg:py-28">
         <div className="lg:w-[44%]">
-          <p lang="en" dir="ltr" className="w-fit font-latin text-base tracking-[0.18em] text-gold">
+          <p lang="en" dir="ltr" className="w-fit font-latin text-base tracking-[0.18em] text-detail">
             ELENA BRIDAL ATELIER
           </p>
           <h1 id="hero-title" className="display title-xl mt-4">

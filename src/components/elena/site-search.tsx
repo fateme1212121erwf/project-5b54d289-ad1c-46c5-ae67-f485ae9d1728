@@ -115,7 +115,7 @@ export function SiteSearch() {
     >
       <Dialog.Trigger
         aria-label={label}
-        className="grid size-11 cursor-pointer place-items-center transition-colors hover:text-gold"
+        className="grid size-11 cursor-pointer place-items-center transition-colors hover:text-detail"
       >
         <Search className="size-5" strokeWidth={1.5} />
       </Dialog.Trigger>
@@ -137,7 +137,7 @@ export function SiteSearch() {
         >
           <Dialog.Title className="sr-only">{label}</Dialog.Title>
           <div className="shell flex items-center gap-2 border-b py-4 md:py-7">
-            <Search aria-hidden className="size-5 shrink-0 text-gold" strokeWidth={1.5} />
+            <Search aria-hidden className="size-5 shrink-0 text-detail" strokeWidth={1.5} />
             <input
               ref={input}
               type="text"
@@ -165,7 +165,7 @@ export function SiteSearch() {
             )}
             <Dialog.Close
               aria-label={t({ fa: "بستن جست‌وجو", en: "Close search" })}
-              className="grid size-11 shrink-0 cursor-pointer place-items-center hover:text-gold"
+              className="grid size-11 shrink-0 cursor-pointer place-items-center hover:text-detail"
             >
               <X className="size-5" strokeWidth={1.5} />
             </Dialog.Close>
@@ -190,7 +190,7 @@ export function SiteSearch() {
                     key={suggestion.en}
                     type="button"
                     onClick={() => update(t(suggestion))}
-                    className="min-h-11 cursor-pointer border px-4 text-sm hover:border-gold"
+                    className="min-h-11 cursor-pointer border px-4 text-sm hover:border-champagne"
                   >
                     {t(suggestion)}
                   </button>
@@ -225,7 +225,7 @@ export function SiteSearch() {
                     aria-labelledby={`search-group-${group.id}`}
                     className="grid border-b py-4 last:border-0 md:grid-cols-[12rem_1fr]"
                   >
-                    <p id={`search-group-${group.id}`} className="py-3 text-sm text-gold">
+                    <p id={`search-group-${group.id}`} className="py-3 text-sm text-detail">
                       {t(group.name)}
                     </p>
                     <div>

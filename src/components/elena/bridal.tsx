@@ -69,7 +69,7 @@ export function Bridal() {
                 <ul className="my-8 space-y-2">
                   {item.includes.map((line) => (
                     <li key={line.en} className="flex gap-3">
-                      <span aria-hidden className="mt-[0.9em] h-px w-4 shrink-0 bg-gold" />
+                      <span aria-hidden className="mt-[0.9em] h-px w-4 shrink-0 bg-champagne" />
                       {t(line)}
                     </li>
                   ))}
