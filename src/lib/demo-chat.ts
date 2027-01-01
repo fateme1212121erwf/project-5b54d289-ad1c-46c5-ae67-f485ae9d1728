@@ -39,7 +39,10 @@ export const chatTopics: ChatTopic[] = [
   },
   {
     id: "engagement",
-    question: { fa: "برای نامزدی چه پیشنهادی دارید؟", en: "What do you suggest for an engagement?" },
+    question: {
+      fa: "برای نامزدی چه پیشنهادی دارید؟",
+      en: "What do you suggest for an engagement?",
+    },
     answer: {
       fa: "میکاپی ملایم و گرم با موی نیمه‌باز یا بافت آزاد. سبک «رمانتیک» نقطه شروع خوبی است.",
       en: "Soft, warm makeup with half-up hair or a loose braid. The Romantic look is a good place to start.",

@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { principles, steps, team, testimonials } from "@/data/content";
+import { principles, team, testimonials } from "@/data/content";
+import { guide } from "@/data/editorial";
 import { pictures } from "@/data/images";
 import { cn } from "@/lib/utils";
-import { ConceptImage, SectionTitle } from "./primitives";
+import { ConceptImage, reveal, SectionTitle } from "./primitives";
 import { useSite } from "./site-context";
 
 export function Difference() {
@@ -11,14 +12,14 @@ export function Difference() {
     <section
       id="difference"
       aria-labelledby="difference-title"
-      className="champagne grid lg:grid-cols-[5fr_7fr]"
+      className="beige grid lg:grid-cols-[5fr_7fr]"
     >
       <ConceptImage
         picture={pictures.ritual}
         className="aspect-4/5 lg:aspect-auto lg:min-h-[52rem]"
         imgClassName="drift lg:absolute lg:inset-0"
       />
-      <div className="flex flex-col justify-center px-[clamp(1.25rem,5vw,6rem)] py-20 lg:py-32">
+      <div className="flex flex-col justify-center px-[clamp(1.25rem,5vw,6rem)] py-20 lg:py-28">
         <SectionTitle
           id="difference-title"
           title={{ fa: "تفاوت النا", en: "The Elena difference" }}
@@ -26,7 +27,12 @@ export function Difference() {
         />
         <ul className="mt-12 grid gap-x-14 gap-y-12 sm:grid-cols-2">
           {principles.map((principle, i) => (
-            <li key={principle.title.en} className={cn("reveal", i % 2 === 1 && "sm:mt-16")}>
+            <li
+              key={principle.title.en}
+              data-reveal
+              style={reveal(i % 2)}
+              className={cn(i % 2 === 1 && "sm:mt-16")}
+            >
               <h3 className="display title-sm">{t(principle.title)}</h3>
               <p className="mt-3 text-muted-foreground">{t(principle.body)}</p>
             </li>
@@ -37,41 +43,44 @@ export function Difference() {
   );
 }
 
-const offsets = ["", "lg:mt-14", "lg:mt-28", "lg:mt-42"];
-
-export function Experience() {
+export function Guide() {
   const { t, number } = useSite();
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-title"
-      className="noir-deep relative isolate overflow-hidden pb-24 lg:pb-32"
-    >
-      <div className="absolute inset-x-0 top-0 -z-10 h-[27rem] lg:h-[50rem]">
-        <ConceptImage picture={pictures.salon} className="size-full" imgClassName="drift" />
-        <div aria-hidden className="fade-down absolute inset-0" />
-      </div>
-      <div className="shell pt-24 lg:pt-36">
+    <section id="experience" aria-labelledby="experience-title" className="sand py-20 lg:py-28">
+      <div className="shell">
         <SectionTitle
           id="experience-title"
-          title={{ fa: "مسیر یک تجربه", en: "The experience, step by step" }}
-          echo={{ fa: "مسیر یک تجربه", en: "The Experience" }}
+          title={{ fa: "راهنمای آمادگی عروس", en: "The bridal preparation guide" }}
+          echo={{ fa: "راهنمای آمادگی عروس", en: "Bridal Preparation" }}
+          lead={{
+            fa: "پنج مرحله، از نخستین گفتگو تا لحظه‌ای که تور روی موها می‌نشیند.",
+            en: "Five stages, from the first conversation to the moment the veil is set.",
+          }}
         />
-        <ol className="mt-64 grid gap-10 lg:mt-64 lg:grid-cols-4 lg:gap-0">
-          {steps.map((step, i) => (
+        <ol className="mt-14 lg:mt-20 lg:grid lg:grid-cols-5 lg:gap-x-6">
+          {guide.map((stage, i) => (
             <li
-              key={step.title.en}
-              className={cn(
-                "reveal border-s border-champagne ps-6 lg:border-s-0 lg:border-t lg:pe-8 lg:ps-0 lg:pt-6",
-                offsets[i],
-              )}
+              key={stage.title.en}
+              className="relative grid grid-cols-[2fr_3fr] gap-5 border-s border-(--mocha) ps-6 pb-10 last:pb-0 sm:grid-cols-[1fr_2fr] lg:block lg:border-s-0 lg:ps-0 lg:pb-0"
             >
-              <span aria-hidden className="display text-3xl text-detail">
-                {number(0)}
-                {number(i + 1)}
-              </span>
-              <h3 className="display title-sm mt-2">{t(step.title)}</h3>
-              <p className="mt-2 max-w-[32ch] text-muted-foreground">{t(step.body)}</p>
+              <span
+                aria-hidden
+                className="absolute -start-[0.3rem] top-0 size-2.5 rounded-full bg-(--espresso) lg:hidden"
+              />
+              <ConceptImage picture={stage.picture} step={i} className="aspect-4/5" />
+              <div
+                aria-hidden
+                className="relative my-6 hidden h-px bg-(--mocha) lg:-me-6 lg:block lg:in-[li:last-child]:me-0"
+              >
+                <span className="absolute -top-1 start-0 size-2.5 rounded-full bg-(--espresso)" />
+              </div>
+              <div data-reveal style={reveal(i)}>
+                <p className="text-sm text-detail">
+                  {number(i + 1)}. {t(stage.when)}
+                </p>
+                <h3 className="display title-sm leading-snug">{t(stage.title)}</h3>
+                <p className="mt-2 text-muted-foreground max-sm:text-sm">{t(stage.body)}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -85,7 +94,7 @@ const frames = ["md:col-span-5", "md:col-span-4 md:mt-28", "md:col-span-3 md:mt-
 export function Team() {
   const { t } = useSite();
   return (
-    <section id="team" aria-labelledby="team-title" className="bg-background py-20 lg:py-32">
+    <section id="team" aria-labelledby="team-title" className="ivory py-20 lg:py-28">
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle
@@ -99,8 +108,8 @@ export function Team() {
         </div>
         <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
           {team.map((member, i) => (
-            <article key={member.id} className={cn("reveal", frames[i])}>
-              <ConceptImage picture={member.picture} className="aspect-3/4" />
+            <article key={member.id} className={frames[i] ?? ""}>
+              <ConceptImage picture={member.picture} step={i} className="aspect-3/4" />
               <h3 className="display title-sm mt-5">{t(member.name)}</h3>
               <p className="text-sm text-detail">{t(member.role)}</p>
               <p className="mt-2 max-w-[38ch] text-muted-foreground">{t(member.note)}</p>
@@ -117,8 +126,19 @@ export function Notes() {
   const [current, setCurrent] = useState(testimonials[0]?.id);
   const note = testimonials.find((item) => item.id === current);
   return (
-    <section id="notes" aria-labelledby="notes-title" className="wine py-20 lg:py-32">
-      <div className="shell grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
+    <section
+      id="notes"
+      aria-labelledby="notes-title"
+      className="ivory relative isolate overflow-hidden lg:flex lg:min-h-[46rem] lg:items-center rtl:lg:justify-end"
+    >
+      {/* The picture's empty wall is on the left, so the words sit there in both languages. */}
+      <ConceptImage
+        picture={pictures.notes}
+        className="aspect-3/2 lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto"
+        imgClassName="lg:object-right"
+      />
+      <div aria-hidden className="notes-veil absolute inset-0 -z-10 hidden lg:block" />
+      <div className="px-[clamp(1.25rem,5vw,5rem)] py-16 lg:w-[58%] lg:py-24">
         <div>
           <SectionTitle
             id="notes-title"
@@ -133,7 +153,7 @@ export function Notes() {
           </p>
         </div>
         <div>
-          <figure aria-live="polite" className="min-h-48 lg:min-h-60">
+          <figure aria-live="polite" className="mt-10 min-h-40 lg:min-h-44">
             {note && (
               <div key={note.id} className="arrive">
                 <blockquote className="display title-lg">
@@ -153,7 +173,7 @@ export function Notes() {
                 type="button"
                 aria-pressed={item.id === current}
                 onClick={() => setCurrent(item.id)}
-                className="-mt-px min-h-16 cursor-pointer border-t border-transparent py-4 text-start text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-champagne aria-pressed:text-foreground"
+                className="-mt-px min-h-16 cursor-pointer border-t border-transparent py-4 text-start transition-colors hover:bg-background/40 aria-pressed:border-foreground"
               >
                 <span className="block font-medium">{t(item.name)}</span>
                 <span className="text-sm">{t(item.occasion)}</span>

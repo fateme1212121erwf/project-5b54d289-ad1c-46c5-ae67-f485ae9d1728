@@ -17,7 +17,7 @@ const places: Record<string, string> = {
 };
 
 const arrow =
-  "grid size-12 shrink-0 cursor-pointer place-items-center border hover:border-champagne hover:text-detail";
+  "grid size-12 shrink-0 cursor-pointer place-items-center border border-input hover:bg-background";
 
 export function Stories() {
   const { t, dir, number } = useSite();
@@ -29,7 +29,7 @@ export function Stories() {
     setIndex((at) => (at === null ? at : (at + by + stories.length) % stories.length));
 
   return (
-    <section id="stories" aria-labelledby="stories-title" className="noir-deep py-20 lg:py-32">
+    <section id="stories" aria-labelledby="stories-title" className="soft py-20 lg:py-28">
       <div className="shell">
         <SectionTitle
           id="stories-title"
@@ -58,11 +58,12 @@ export function Stories() {
           >
             <ConceptImage
               picture={item}
+              step={i % 3}
               decorative
               className="absolute inset-0"
               imgClassName="transition-transform duration-1000 ease-out group-hover:scale-105"
             />
-            <span className="display absolute end-0 top-0 bg-(--ink)/75 px-4 py-2 transition-colors group-hover:bg-primary">
+            <span className="display absolute end-0 top-0 bg-(--soft-white)/90 px-4 py-2 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               {t(item.title)}
             </span>
           </button>
@@ -83,7 +84,7 @@ export function Stories() {
               if (event.key === forward) step(1);
               if (event.key === back) step(-1);
             }}
-            className="noir-deep arrive fixed inset-0 z-50 flex flex-col"
+            className="sand arrive fixed inset-0 z-50 flex flex-col"
           >
             {story && index !== null && (
               <>

@@ -7,7 +7,7 @@ import { useSite } from "./site-context";
 export function Faq() {
   const { t, dir, openFaq, setOpenFaq } = useSite();
   return (
-    <section id="faq" aria-labelledby="faq-title" className="champagne py-20 lg:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="soft py-20 lg:py-28">
       <div className="shell grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
         <SectionTitle
           id="faq-title"
@@ -26,7 +26,7 @@ export function Faq() {
           {faqs.map((faq) => (
             <Accordion.Item key={faq.id} value={faq.id} id={`faq-${faq.id}`} className="border-b">
               <Accordion.Header>
-                <Accordion.Trigger className="group flex min-h-18 w-full cursor-pointer items-center justify-between gap-6 py-4 text-start text-lg font-medium transition-colors hover:text-primary">
+                <Accordion.Trigger className="group flex min-h-18 w-full cursor-pointer items-center justify-between gap-6 py-4 text-start text-lg font-medium transition-colors hover:text-detail">
                   {t(faq.question)}
                   <Plus
                     aria-hidden

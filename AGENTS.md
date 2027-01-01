@@ -32,6 +32,8 @@ use the editor.
 ## Project decisions
 - Site language and list filters live in the URL search params (`lang`, `service`, `product`), so the server renders the right `lang`/`dir` and reloads keep them.
 - All copy is a `{ fa, en }` pair: lists in `src/data/`, one-off strings beside their component via `t()`, so neither language can be missing.
+- Pictures are `.webp` files in `src/assets/img`, declared with `picture()` from `src/data/images.ts`, so a missing file fails at once.
+- Scroll reveals use `data-reveal` plus `useScrollReveal`, which hides only what is below the screen, so content never depends on the animation.
 - Generated images render through `ConceptImage`, which always adds the AI label.
-- Sections set a color scope class (`noir`, `noir-deep`, `wine`, `champagne`, `ivory`) that repaints the semantic tokens; components never pick raw colors.
+- Sections set a color scope class (`ivory`, `soft`, `sand`, `beige`) that repaints the semantic tokens; components never pick raw colors.
 - Fonts are self-hosted through Fontsource, so pages do not depend on Google's servers.

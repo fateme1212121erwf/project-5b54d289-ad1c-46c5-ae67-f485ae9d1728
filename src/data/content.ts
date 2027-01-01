@@ -3,23 +3,131 @@ import { picture, type Picture } from "./images";
 
 /** Anchors on the page, in order. `nav` marks those in the main navigation. */
 export const sections: { id: string; name: Text; about: Text; nav?: boolean }[] = [
-  { id: "bridal", name: { fa: "آتلیه عروس", en: "Bridal atelier" }, about: { fa: "خدمات عروس، نامزدی و عقد", en: "Bridal, engagement and civil ceremony services" } },
-  { id: "packages", name: { fa: "پکیج‌ها", en: "Packages" }, about: { fa: "سه پکیج عروس با قیمت نمایشی", en: "Three bridal packages with demo prices" }, nav: true },
-  { id: "looks", name: { fa: "سبک‌ها", en: "Looks" }, about: { fa: "عروس طبیعی، گلم ملایم، کلاسیک، رمانتیک، مینیمال و شب", en: "Natural, soft glam, classic, romantic, minimal and evening looks" }, nav: true },
-  { id: "services", name: { fa: "خدمات", en: "Services" }, about: { fa: "همه خدمات میکاپ، مو، پوست و ناخن", en: "All makeup, hair, skin and nail services" }, nav: true },
-  { id: "difference", name: { fa: "تفاوت النا", en: "The Elena difference" }, about: { fa: "زیبایی متناسب با شخصیت، توجه به جزئیات و مشاوره شخصی", en: "Beauty that suits you, attention to detail and personal consultation" } },
-  { id: "finder", name: { fa: "سبک‌یاب", en: "Style finder" }, about: { fa: "چهار پرسش برای پیدا کردن سبک مناسب", en: "Four questions to find a style that suits you" } },
-  { id: "compare", name: { fa: "قبل و بعد", en: "Before and after" }, about: { fa: "مقایسه مفهومی چهره پیش و پس از میکاپ", en: "A conceptual comparison before and after makeup" } },
-  { id: "experience", name: { fa: "راهنمای آمادگی", en: "Preparation guide" }, about: { fa: "پنج مرحله از مشاوره تا روز مراسم", en: "Five stages from consultation to the day itself" } },
-  { id: "team", name: { fa: "تیم", en: "Team" }, about: { fa: "پروفایل‌های نمایشی تیم", en: "Demonstration team profiles" } },
-  { id: "stories", name: { fa: "گالری", en: "Gallery" }, about: { fa: "تصاویر عروس، میکاپ و شینیون", en: "Bridal, makeup and hairstyle images" }, nav: true },
-  { id: "seasonal", name: { fa: "زیبایی فصل‌ها", en: "Seasonal edit" }, about: { fa: "الهام زیبایی برای بهار، تابستان، پاییز و زمستان", en: "Beauty inspiration for spring, summer, autumn and winter" } },
-  { id: "beauty-edit", name: { fa: "محصولات", en: "Products" }, about: { fa: "گزیده محصولات و اکسسوری‌های زیبایی", en: "An edit of beauty products and accessories" }, nav: true },
-  { id: "journal", name: { fa: "ژورنال", en: "Journal" }, about: { fa: "یادداشت‌هایی درباره پوست، مو، میکاپ و آمادگی عروس", en: "Notes on skin, hair, makeup and bridal preparation" }, nav: true },
-  { id: "conversation", name: { fa: "گفتگو", en: "Conversation" }, about: { fa: "گفتگوی نمایشی با پاسخ‌های آماده", en: "A demo conversation with prepared answers" } },
-  { id: "notes", name: { fa: "یادداشت‌ها", en: "Client notes" }, about: { fa: "نمونه‌نظرات نمایشی", en: "Fictional sample reviews" } },
-  { id: "faq", name: { fa: "پرسش‌ها", en: "FAQ" }, about: { fa: "پاسخ پرسش‌های رایج", en: "Answers to common questions" } },
-  { id: "contact", name: { fa: "تماس", en: "Contact" }, about: { fa: "فرم مشاوره، نشانی، تلفن و ساعت کاری نمایشی", en: "Consultation form, demo address, phone and opening hours" }, nav: true },
+  {
+    id: "bridal",
+    name: { fa: "آتلیه عروس", en: "Bridal atelier" },
+    about: { fa: "خدمات عروس، نامزدی و عقد", en: "Bridal, engagement and civil ceremony services" },
+  },
+  {
+    id: "packages",
+    name: { fa: "پکیج‌ها", en: "Packages" },
+    about: { fa: "سه پکیج عروس با قیمت نمایشی", en: "Three bridal packages with demo prices" },
+    nav: true,
+  },
+  {
+    id: "looks",
+    name: { fa: "سبک‌ها", en: "Looks" },
+    about: {
+      fa: "عروس طبیعی، گلم ملایم، کلاسیک، رمانتیک، مینیمال و شب",
+      en: "Natural, soft glam, classic, romantic, minimal and evening looks",
+    },
+    nav: true,
+  },
+  {
+    id: "services",
+    name: { fa: "خدمات", en: "Services" },
+    about: {
+      fa: "همه خدمات میکاپ، مو، پوست و ناخن",
+      en: "All makeup, hair, skin and nail services",
+    },
+    nav: true,
+  },
+  {
+    id: "difference",
+    name: { fa: "تفاوت النا", en: "The Elena difference" },
+    about: {
+      fa: "زیبایی متناسب با شخصیت، توجه به جزئیات و مشاوره شخصی",
+      en: "Beauty that suits you, attention to detail and personal consultation",
+    },
+  },
+  {
+    id: "finder",
+    name: { fa: "سبک‌یاب", en: "Style finder" },
+    about: {
+      fa: "چهار پرسش برای پیدا کردن سبک مناسب",
+      en: "Four questions to find a style that suits you",
+    },
+  },
+  {
+    id: "compare",
+    name: { fa: "قبل و بعد", en: "Before and after" },
+    about: {
+      fa: "مقایسه مفهومی چهره پیش و پس از میکاپ",
+      en: "A conceptual comparison before and after makeup",
+    },
+  },
+  {
+    id: "experience",
+    name: { fa: "راهنمای آمادگی", en: "Preparation guide" },
+    about: {
+      fa: "پنج مرحله از مشاوره تا روز مراسم",
+      en: "Five stages from consultation to the day itself",
+    },
+  },
+  {
+    id: "team",
+    name: { fa: "تیم", en: "Team" },
+    about: { fa: "پروفایل‌های نمایشی تیم", en: "Demonstration team profiles" },
+  },
+  {
+    id: "stories",
+    name: { fa: "گالری", en: "Gallery" },
+    about: { fa: "تصاویر عروس، میکاپ و شینیون", en: "Bridal, makeup and hairstyle images" },
+    nav: true,
+  },
+  {
+    id: "seasonal",
+    name: { fa: "زیبایی فصل‌ها", en: "Seasonal edit" },
+    about: {
+      fa: "الهام زیبایی برای بهار، تابستان، پاییز و زمستان",
+      en: "Beauty inspiration for spring, summer, autumn and winter",
+    },
+  },
+  {
+    id: "beauty-edit",
+    name: { fa: "محصولات", en: "Products" },
+    about: {
+      fa: "گزیده محصولات و اکسسوری‌های زیبایی",
+      en: "An edit of beauty products and accessories",
+    },
+    nav: true,
+  },
+  {
+    id: "journal",
+    name: { fa: "ژورنال", en: "Journal" },
+    about: {
+      fa: "یادداشت‌هایی درباره پوست، مو، میکاپ و آمادگی عروس",
+      en: "Notes on skin, hair, makeup and bridal preparation",
+    },
+    nav: true,
+  },
+  {
+    id: "conversation",
+    name: { fa: "گفتگو", en: "Conversation" },
+    about: {
+      fa: "گفتگوی نمایشی با پاسخ‌های آماده",
+      en: "A demo conversation with prepared answers",
+    },
+  },
+  {
+    id: "notes",
+    name: { fa: "یادداشت‌ها", en: "Client notes" },
+    about: { fa: "نمونه‌نظرات نمایشی", en: "Fictional sample reviews" },
+  },
+  {
+    id: "faq",
+    name: { fa: "پرسش‌ها", en: "FAQ" },
+    about: { fa: "پاسخ پرسش‌های رایج", en: "Answers to common questions" },
+  },
+  {
+    id: "contact",
+    name: { fa: "تماس", en: "Contact" },
+    about: {
+      fa: "فرم مشاوره، نشانی، تلفن و ساعت کاری نمایشی",
+      en: "Consultation form, demo address, phone and opening hours",
+    },
+    nav: true,
+  },
 ];
 
 export const principles: { title: Text; body: Text }[] = [
@@ -64,7 +172,12 @@ export const team: TeamMember[] = [
       fa: "میکاپی را دوست دارد که اول خودِ شما در آن دیده شوید.",
       en: "Likes makeup in which you are the first thing people see.",
     },
-    picture: picture("team-makeup", "3:4", "پرتره مفهومی آرایشگر با قلم‌مو", "Concept portrait of a makeup artist with a brush"),
+    picture: picture(
+      "team-makeup",
+      "3:4",
+      "پرتره مفهومی آرایشگر با قلم‌مو",
+      "Concept portrait of a makeup artist with a brush",
+    ),
   },
   {
     id: "tara",
@@ -74,7 +187,12 @@ export const team: TeamMember[] = [
       fa: "به شینیونی باور دارد که با حرکت شما زنده بماند.",
       en: "Believes an updo should stay alive when you move.",
     },
-    picture: picture("team-hair", "3:4", "پرتره مفهومی طراح مو با پیش‌بند", "Concept portrait of a hairstylist in an apron"),
+    picture: picture(
+      "team-hair",
+      "3:4",
+      "پرتره مفهومی طراح مو با پیش‌بند",
+      "Concept portrait of a hairstylist in an apron",
+    ),
   },
   {
     id: "mahin",
@@ -84,7 +202,12 @@ export const team: TeamMember[] = [
       fa: "آرامش را نخستین مرحله هر مراقبت می‌داند.",
       en: "Treats calm as the first step of any facial.",
     },
-    picture: picture("team-skin", "3:4", "پرتره مفهومی متخصص مراقبت پوست", "Concept portrait of a facial care specialist"),
+    picture: picture(
+      "team-skin",
+      "3:4",
+      "پرتره مفهومی متخصص مراقبت پوست",
+      "Concept portrait of a facial care specialist",
+    ),
   },
 ];
 

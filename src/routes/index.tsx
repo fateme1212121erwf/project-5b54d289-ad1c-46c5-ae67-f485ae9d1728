@@ -1,15 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BeautyEdit } from "@/components/elena/beauty-edit";
-import { Bridal } from "@/components/elena/bridal";
+import { Bridal, Packages } from "@/components/elena/bridal";
+import { Compare } from "@/components/elena/compare";
 import { Contact } from "@/components/elena/contact";
+import { Conversation } from "@/components/elena/conversation";
 import { Faq } from "@/components/elena/faq";
 import { Hero } from "@/components/elena/hero";
+import { Journal, Seasonal } from "@/components/elena/journal";
+import { Looks } from "@/components/elena/looks";
+import { SectionRail } from "@/components/elena/section-rail";
 import { Services } from "@/components/elena/services";
 import { SiteProvider, useSite } from "@/components/elena/site-context";
 import { SiteFooter } from "@/components/elena/site-footer";
-import { SiteHeader, StickyConsultation } from "@/components/elena/site-header";
+import { SiteHeader } from "@/components/elena/site-header";
 import { Stories } from "@/components/elena/stories";
-import { Difference, Experience, Notes, Team } from "@/components/elena/story-sections";
+import { Difference, Guide, Notes, Team } from "@/components/elena/story-sections";
+import { StyleFinder } from "@/components/elena/style-finder";
+import { useScrollReveal } from "@/lib/page-position";
 
 /** Language and filters live in the address, so a link or reload keeps them. */
 type HomeSearch = { lang?: "en"; service?: string; product?: string };
@@ -63,25 +70,35 @@ function SkipLink() {
 
 function Home() {
   const { lang } = Route.useSearch();
+  useScrollReveal();
   return (
     <SiteProvider lang={lang ?? "fa"}>
       <SkipLink />
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="outline-hidden">
-        <Hero />
-        <Bridal />
-        <Services />
-        <Difference />
-        <Experience />
-        <Team />
-        <Stories />
-        <BeautyEdit />
-        <Notes />
-        <Faq />
-        <Contact />
-      </main>
-      <SiteFooter />
-      <StickyConsultation />
+      <div className="pe-(--rail) pb-(--dock)">
+        <main id="main" tabIndex={-1} className="outline-hidden">
+          <Hero />
+          <Bridal />
+          <Packages />
+          <Looks />
+          <Services />
+          <Difference />
+          <StyleFinder />
+          <Compare />
+          <Guide />
+          <Team />
+          <Stories />
+          <Seasonal />
+          <BeautyEdit />
+          <Journal />
+          <Conversation />
+          <Notes />
+          <Faq />
+          <Contact />
+        </main>
+        <SiteFooter />
+      </div>
+      <SectionRail />
     </SiteProvider>
   );
 }

@@ -82,12 +82,19 @@ export const finderQuestions: FinderQuestion[] = [
   },
   {
     id: "mood",
-    title: { fa: "دوست دارید در یک کلمه چطور باشید؟", en: "In one word, how would you like to look?" },
+    title: {
+      fa: "دوست دارید در یک کلمه چطور باشید؟",
+      en: "In one word, how would you like to look?",
+    },
     options: [
       { id: "myself", name: { fa: "خودم", en: "Myself" }, points: { natural: 4 } },
       { id: "timeless", name: { fa: "ماندگار", en: "Timeless" }, points: { classic: 4 } },
       { id: "dreamy", name: { fa: "رویایی", en: "Dreamy" }, points: { romantic: 4 } },
-      { id: "radiant", name: { fa: "درخشان", en: "Radiant" }, points: { "soft-glam": 3, evening: 3 } },
+      {
+        id: "radiant",
+        name: { fa: "درخشان", en: "Radiant" },
+        points: { "soft-glam": 3, evening: 3 },
+      },
       { id: "quiet", name: { fa: "بی‌ادعا", en: "Understated" }, points: { minimal: 4 } },
     ],
   },

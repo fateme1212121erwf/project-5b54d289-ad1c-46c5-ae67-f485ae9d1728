@@ -255,6 +255,15 @@ html[lang="en"] {
   }
 }
 
+/* Quiets the wall behind the words; the photo keeps its own left and right. */
+@utility notes-veil {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--background) 72%, transparent) 30%,
+    transparent 62%
+  );
+}
+
 /*
  * Scroll reveals. Content is visible by default: `useScrollReveal` marks only what
  * is still below the screen with data-wait and clears it on arrival.

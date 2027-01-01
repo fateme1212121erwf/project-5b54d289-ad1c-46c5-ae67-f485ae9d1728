@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { highlight, search } from "@/lib/search";
 import { validateConsultation } from "@/lib/consultation";
+import { matchTopic } from "@/lib/demo-chat";
+import { recommendLook } from "@/lib/style-finder";
 
 describe("search", () => {
   it("covers services, packages, products, FAQs and page content", () => {
     const groups = (q: string) => new Set(search(q, "en").map((i) => i.group));
     expect(groups("balayage")).toContain("services");
-    expect(groups("golestan")).toContain("bridal");
+    expect(groups("privilege")).toContain("bridal");
     expect(groups("serum")).toContain("products");
     expect(groups("form send")).toContain("faq");
     expect(groups("opening hours")).toContain("page");
@@ -44,5 +46,31 @@ describe("consultation form", () => {
 
   it("rejects a number that is not a phone number", () => {
     expect(validateConsultation({ ...valid, phone: "abc12345678" }).phone).toBeDefined();
+  });
+});
+
+describe("style finder", () => {
+  it("suggests a style that fits the answers", () => {
+    expect(recommendLook({ event: "wedding", makeup: "bare", hair: "braid", mood: "myself" })).toBe(
+      "natural",
+    );
+    expect(
+      recommendLook({ event: "evening", makeup: "defined", hair: "up", mood: "radiant" }),
+    ).toBe("evening");
+    expect(recommendLook({ event: "day", makeup: "bare", hair: "sleek", mood: "quiet" })).toBe(
+      "minimal",
+    );
+  });
+});
+
+describe("demo conversation", () => {
+  it("answers typed questions in both languages from the prepared topics", () => {
+    expect(matchTopic("هزینه چقدره؟")?.id).toBe("price");
+    expect(matchTopic("آیا تست دارید")?.id).toBe("trial");
+    expect(matchTopic("How much does it cost?")?.id).toBe("price");
+  });
+
+  it("has no topic for a message it does not know", () => {
+    expect(matchTopic("qqq")).toBeUndefined();
   });
 });

@@ -25,7 +25,11 @@ export function Looks() {
   };
 
   return (
-    <section id="looks" aria-labelledby="looks-title" className="soft overflow-hidden py-20 lg:py-28">
+    <section
+      id="looks"
+      aria-labelledby="looks-title"
+      className="soft overflow-hidden py-20 lg:py-28"
+    >
       <div className="shell flex flex-wrap items-end justify-between gap-8">
         <SectionTitle
           id="looks-title"

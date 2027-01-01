@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { sections } from "@/data/content";
-import { jumpTo, useActiveSection, useScrolled } from "@/lib/page-position";
+import { jumpTo, useActiveSection, useScrolled, useScrollProgress } from "@/lib/page-position";
 import { cn } from "@/lib/utils";
 import { ctaClass, Wordmark } from "./primitives";
 import { SiteSearch } from "./site-search";
@@ -63,7 +63,7 @@ function MobileMenu({ active }: { active: string }) {
             jumpTo(destination.current);
             destination.current = null;
           }}
-          className="noir-deep arrive fixed inset-0 z-50 flex flex-col overflow-y-auto"
+          className="sand arrive fixed inset-0 z-50 flex flex-col overflow-y-auto"
         >
           <Dialog.Title className="sr-only">
             {t({ fa: "فهرست سایت", en: "Site menu" })}
@@ -110,16 +110,22 @@ function MobileMenu({ active }: { active: string }) {
 
 export function SiteHeader() {
   const { t, setInquiry } = useSite();
+  const progress = useScrollProgress();
   const scrolled = useScrolled(48);
   const active = useActiveSection(sectionIds, { line: 25 });
 
   return (
     <header
       className={cn(
-        "noir-deep fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500",
+        "soft fixed start-0 end-(--rail) top-0 z-40 border-b transition-colors duration-500",
         !scrolled && "border-transparent bg-transparent",
       )}
     >
+      <div
+        ref={progress}
+        aria-hidden
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-(--espresso) rtl:origin-right"
+      />
       <div className="shell flex min-h-18 items-center gap-2">
         <a href="#top" aria-label="ELENA" className="me-auto flex min-h-11 items-center xl:me-10">
           <Wordmark className="text-2xl lg:text-3xl" />
@@ -151,30 +157,5 @@ export function SiteHeader() {
         <MobileMenu active={active} />
       </div>
     </header>
-  );
-}
-
-/** Phone-only shortcut, shown between the hero and the form it leads to. */
-export function StickyConsultation() {
-  const { t, setInquiry } = useSite();
-  const pastHero = useScrolled(600);
-  const active = useActiveSection(["top", "contact", "footer"]);
-  const shown = pastHero && active === "";
-  return (
-    <div
-      inert={!shown}
-      className={cn(
-        "noir-deep fixed inset-x-0 bottom-0 z-30 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 md:hidden",
-        !shown && "translate-y-full",
-      )}
-    >
-      <a
-        href="#contact"
-        onClick={() => setInquiry({ service: "bridal", about: null })}
-        className={cn(ctaClass(), "w-full")}
-      >
-        {t({ fa: "درخواست مشاوره عروس", en: "Request a bridal consultation" })}
-      </a>
-    </div>
   );
 }

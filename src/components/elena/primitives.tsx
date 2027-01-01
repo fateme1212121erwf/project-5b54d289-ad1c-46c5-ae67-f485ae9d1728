@@ -136,7 +136,9 @@ export function DemoPrice({
   const { t, number } = useSite();
   return (
     <p className={cn("leading-relaxed", className)}>
-      <span className="block text-xs text-detail">{t({ fa: "قیمت نمایشی", en: "Demo price" })}</span>
+      <span className="block text-xs text-detail">
+        {t({ fa: "قیمت نمایشی", en: "Demo price" })}
+      </span>
       <span className="whitespace-nowrap">
         {from && `${t({ fa: "از", en: "from" })} `}
         {number(value)} {t({ fa: "تومان", en: "toman" })}

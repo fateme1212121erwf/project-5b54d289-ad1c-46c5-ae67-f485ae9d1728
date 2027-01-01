@@ -58,10 +58,7 @@ export function SectionRail() {
                 </span>
               </a>
             </TooltipTrigger>
-            <TooltipContent
-              side={dir === "rtl" ? "right" : "left"}
-              className="max-lg:hidden"
-            >
+            <TooltipContent side={dir === "rtl" ? "right" : "left"} className="max-lg:hidden">
               {t(name)}
             </TooltipContent>
           </Tooltip>

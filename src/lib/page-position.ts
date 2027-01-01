@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Scrolls to an element, moves focus there and marks it briefly. The element may
@@ -89,4 +89,24 @@ export function useScrollReveal() {
       }
     };
   }, []);
+}
+
+/** Ref for a bar whose width follows how far the page has been read. */
+export function useScrollProgress() {
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const update = () => {
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const read = room > 0 ? Math.min(window.scrollY / room, 1) : 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${read})`;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return bar;
 }

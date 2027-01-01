@@ -77,7 +77,12 @@ export const bridalPackages: BridalPackage[] = [
       { fa: "شینیون یا حالت‌دهی مو", en: "Updo or hairstyling" },
       { fa: "گفتگوی انتخاب سبک", en: "Style consultation" },
     ],
-    picture: picture("pkg-signature", "4:5", "عروس با لباس ساده یقه‌بلند و دسته‌گل کرم", "Bride in a plain high-necked gown with a cream bouquet"),
+    picture: picture(
+      "pkg-signature",
+      "4:5",
+      "عروس با لباس ساده یقه‌بلند و دسته‌گل کرم",
+      "Bride in a plain high-necked gown with a cream bouquet",
+    ),
     price: 28_000_000,
   },
   {
@@ -93,7 +98,12 @@ export const bridalPackages: BridalPackage[] = [
       { fa: "آماده‌سازی پوست پیش از مراسم", en: "Skin preparation before the day" },
       { fa: "مانیکور عروس", en: "Bridal manicure" },
     ],
-    picture: picture("pkg-elegance", "4:5", "عروس نشسته با لباس ساتن دکمه‌دار و تور بلند", "Seated bride in a buttoned satin gown and long veil"),
+    picture: picture(
+      "pkg-elegance",
+      "4:5",
+      "عروس نشسته با لباس ساتن دکمه‌دار و تور بلند",
+      "Seated bride in a buttoned satin gown and long veil",
+    ),
     price: 46_000_000,
   },
   {
@@ -110,7 +120,12 @@ export const bridalPackages: BridalPackage[] = [
       { fa: "برنامه مراقبت پوست و مو", en: "Skin and hair care plan" },
       { fa: "مانیکور عروس", en: "Bridal manicure" },
     ],
-    picture: picture("pkg-privilege", "4:5", "عروس با دنباله بلند روی پله‌های سنگی", "Bride with a sweeping train on stone stairs"),
+    picture: picture(
+      "pkg-privilege",
+      "4:5",
+      "عروس با دنباله بلند روی پله‌های سنگی",
+      "Bride with a sweeping train on stone stairs",
+    ),
     price: 72_000_000,
   },
 ];

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useHydrated } from "@tanstack/react-router";
-import { contactDetails, socialLinks } from "@/data/content";
+import { contactDetails } from "@/data/content";
+import { pictures } from "@/data/images";
 import { serviceCategories } from "@/data/services";
 import type { Text } from "@/data/types";
 import {
@@ -16,13 +17,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { ctaClass, SectionTitle } from "./primitives";
+import { ConceptImage, ctaClass, SectionTitle } from "./primitives";
 import { useSite } from "./site-context";
 
 const serviceOptions: { id: string; name: Text }[] = [
   { id: "bridal", name: { fa: "عروس", en: "Bridal" } },
   { id: "engagement", name: { fa: "نامزدی و عقد", en: "Engagement and civil ceremony" } },
-  ...serviceCategories.map(({ id, name }) => ({ id, name })),
+  ...serviceCategories.filter((category) => category.id !== "bridal"),
   { id: "product", name: { fa: "محصولات", en: "Products" } },
 ];
 
@@ -139,8 +140,8 @@ function ConsultationForm() {
     <form method="post" noValidate onSubmit={submit}>
       <p className="border-s-2 border-primary ps-4 font-medium text-primary">
         {t({
-          fa: "این فرم صرفاً نمایشی است. اطلاعات واردشده ذخیره یا ارسال نمی‌شوند.",
-          en: "This form is for demonstration only. Nothing you enter is stored or sent.",
+          fa: "این فرم صرفاً نمایشی است؛ اطلاعات شما ذخیره یا ارسال نمی‌شوند.",
+          en: "This form is for demonstration only; your details are not stored or sent.",
         })}
       </p>
       {inquiry.about && (
@@ -256,68 +257,36 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="noir relative isolate py-20 outline-hidden lg:py-32"
+      className="sand py-20 outline-hidden lg:py-28"
     >
-      <div aria-hidden className="wine absolute inset-y-0 end-0 -z-10 hidden w-[32%] lg:block" />
-      <div className="shell grid gap-14 lg:grid-cols-[4fr_7fr] lg:gap-20">
+      <div className="shell grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col">
           <SectionTitle
             id="contact-title"
             title={{ fa: "گفت‌وگو را شروع کنیم", en: "Let us begin the conversation" }}
             echo={{ fa: "تماس و مشاوره", en: "Consultation" }}
           />
-          <dl className="mt-10 space-y-6 lg:mt-auto lg:pt-10">
+          <ConceptImage
+            picture={pictures.contact}
+            step={0}
+            className="mt-10 aspect-3/2 lg:aspect-auto lg:min-h-80 lg:flex-1"
+            imgClassName="object-[50%_18%] lg:absolute lg:inset-0"
+          />
+          <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {contactDetails.map((detail) => (
               <div key={detail.label.en}>
                 <dt className="text-sm text-detail">{t(detail.label)}</dt>
-                <dd className="text-lg">
+                <dd>
                   <span {...(detail.ltr && { dir: "ltr" })}>{t(detail.value)}</span>
                 </dd>
               </div>
             ))}
-            <div>
-              <dt className="text-sm text-detail">
-                {t({ fa: "شبکه‌های اجتماعی نمایشی", en: "Demo social links" })}
-              </dt>
-              <dd className="flex flex-wrap gap-x-6">
-                <SocialLinks />
-              </dd>
-            </div>
           </dl>
         </div>
-        <div className="border bg-(--ivory) p-6 text-(--forest) sm:p-10 lg:p-12">
-          <LightScope>
-            <ConsultationForm />
-          </LightScope>
+        <div data-reveal className="soft self-start border p-6 sm:p-10 lg:p-12">
+          <ConsultationForm />
         </div>
       </div>
     </section>
   );
-}
-
-/** Restores the light tokens inside a dark section. */
-function LightScope({ children }: { children: ReactNode }) {
-  return <div className="ivory">{children}</div>;
-}
-
-export function SocialLinks() {
-  const { t } = useSite();
-  return socialLinks.map((link) => (
-    <a
-      key={link.href}
-      href={link.href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex min-h-11 items-center underline decoration-champagne underline-offset-8 hover:text-detail"
-    >
-      {t(link.name)}
-      <span className="sr-only">
-        {" "}
-        {t({
-          fa: "(صفحه اصلی سرویس، در پنجره تازه)",
-          en: "(service home page, opens in a new tab)",
-        })}
-      </span>
-    </a>
-  ));
 }

@@ -28,7 +28,12 @@ export const products: Product[] = [
       fa: "بژ گرم با پایانی نرم؛ برای روز و شب.",
       en: "A warm beige with a soft finish, for day and evening.",
     },
-    picture: picture("prd-lipstick", "4:5", "رژ لب باز با بدنه عاجی", "Open lipstick in an ivory case"),
+    picture: picture(
+      "prd-lipstick",
+      "4:5",
+      "رژ لب باز با بدنه عاجی",
+      "Open lipstick in an ivory case",
+    ),
     price: 980_000,
   },
   {
@@ -39,7 +44,12 @@ export const products: Product[] = [
       fa: "چند قطره برای درخشش ساقه و نوک مو.",
       en: "A few drops for shine through lengths and ends.",
     },
-    picture: picture("prd-hair-oil", "4:5", "شیشه قطره‌چکانی روغن مو", "Dropper bottle of hair oil"),
+    picture: picture(
+      "prd-hair-oil",
+      "4:5",
+      "شیشه قطره‌چکانی روغن مو",
+      "Dropper bottle of hair oil",
+    ),
     price: 1_250_000,
   },
   {
@@ -72,7 +82,12 @@ export const products: Product[] = [
       fa: "ماسک غلیظ هفتگی برای موهای خشک.",
       en: "A rich weekly mask for dry hair.",
     },
-    picture: picture("prd-hair-mask", "4:5", "ظرف ماسک مو کنار شانه چوبی", "Jar of hair mask with a wooden comb"),
+    picture: picture(
+      "prd-hair-mask",
+      "4:5",
+      "ظرف ماسک مو کنار شانه چوبی",
+      "Jar of hair mask with a wooden comb",
+    ),
     price: 1_120_000,
   },
   {
@@ -83,7 +98,12 @@ export const products: Product[] = [
       fa: "درخششی ریز و گرم برای گونه‌ها و پلک.",
       en: "Fine, warm light for cheekbones and lids.",
     },
-    picture: picture("prd-highlighter", "4:5", "هایلایتر باز کنار قلم‌مو", "Open highlighter compact with a brush"),
+    picture: picture(
+      "prd-highlighter",
+      "4:5",
+      "هایلایتر باز کنار قلم‌مو",
+      "Open highlighter compact with a brush",
+    ),
     price: 1_390_000,
   },
   {
@@ -105,7 +125,12 @@ export const products: Product[] = [
       fa: "مراقبت روزانه برای دور ناخن.",
       en: "Daily care for the skin around your nails.",
     },
-    picture: picture("prd-cuticle", "4:5", "شیشه روغن کوتیکول کنار شکوفه خشک", "Cuticle oil beside a dried blossom"),
+    picture: picture(
+      "prd-cuticle",
+      "4:5",
+      "شیشه روغن کوتیکول کنار شکوفه خشک",
+      "Cuticle oil beside a dried blossom",
+    ),
     price: 560_000,
   },
   {
@@ -116,7 +141,12 @@ export const products: Product[] = [
       fa: "پنج قلم‌موی نرم با دسته چوبی روشن.",
       en: "Five soft brushes with pale wooden handles.",
     },
-    picture: picture("prd-brushes", "4:5", "پنج قلم‌مو در ظرف سرامیکی", "Five brushes in a ceramic cup"),
+    picture: picture(
+      "prd-brushes",
+      "4:5",
+      "پنج قلم‌مو در ظرف سرامیکی",
+      "Five brushes in a ceramic cup",
+    ),
     price: 2_150_000,
   },
   {
